@@ -45,6 +45,7 @@
     }
 
     .hidden { display: none !important; }
+    body.modal-open { overflow: hidden; touch-action: none; }
 
     /* ===== Buttons & Inputs ===== */
     button {
@@ -184,7 +185,7 @@
       z-index: 30;
       background: var(--navy);
       color: #fff;
-      padding: calc(12px + var(--safe-top)) 16px 12px;
+      padding: calc(14px + var(--safe-top)) 16px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -673,6 +674,20 @@
     @keyframes shimmerMove {
       to { background-position-x: -200%; }
     }
+    .thumb-retry-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
     .thumb-overlay-star {
       position: absolute;
       top: 7px;
@@ -1069,10 +1084,10 @@
       margin-bottom: 12px;
     }
     .inspect-photo-card {
-      background: #111827;
+      background: #1e293b;
       border-radius: 12px;
       overflow: hidden;
-      height: 230px;
+      height: 220px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1178,10 +1193,12 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(15, 23, 42, 0.58);
       display: flex;
       align-items: flex-end;
       justify-content: center;
+      padding-top: max(calc(var(--safe-top) + 24px), 30px);
+      overscroll-behavior: contain;
     }
     #brandGroupModal { z-index: 62; }
     #advFilterModal { z-index: 64; }
@@ -1190,33 +1207,78 @@
     .modal-sheet {
       width: 100%;
       max-width: 720px;
-      max-height: 92vh;
+      max-height: 100%;
       background: var(--bg);
-      border-radius: 20px 20px 0 0;
+      border-radius: 22px 22px 0 0;
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      box-shadow: 0 -8px 30px rgba(15, 23, 42, 0.22);
+      will-change: transform;
+    }
+    .modal-drag-area {
+      background: #fff;
+      padding: 10px 16px 4px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      flex: 0 0 auto;
+    }
+    .modal-drag-area:active { cursor: grabbing; }
+    .modal-grabber {
+      width: 44px;
+      height: 5px;
+      border-radius: 999px;
+      background: #cbd5e1;
     }
     .modal-header {
       background: #fff;
-      padding: 14px 16px;
+      padding: 6px 16px 12px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      flex: 0 0 auto;
     }
     .modal-header h2 {
       margin: 0;
       font-size: 16px;
       font-weight: 800;
       color: var(--navy);
+      line-height: 1.3;
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .swipe-close-hint {
+      flex: 0 0 auto;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
     .modal-body {
-      padding: 14px;
+      padding: 14px 14px calc(28px + var(--safe-bottom));
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
       flex: 1;
+    }
+    .modal-sheet.has-footer .modal-body {
+      padding-bottom: 16px;
     }
 
     #lightbox {
@@ -1227,26 +1289,33 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: max(calc(var(--safe-top) + 46px), 52px) 14px calc(24px + var(--safe-bottom));
+      touch-action: none;
     }
     #lightbox img {
       max-width: 100%;
-      max-height: 90vh;
+      max-height: 100%;
       object-fit: contain;
+      border-radius: 8px;
+      will-change: transform, opacity;
+      user-select: none;
+      -webkit-user-select: none;
     }
-    #lightboxClose {
+    #lightboxHint {
       position: fixed;
-      top: calc(16px + var(--safe-top));
-      right: 16px;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.2);
-      color: #fff;
-      font-size: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      top: max(calc(var(--safe-top) + 14px), 18px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      pointer-events: none;
+      white-space: nowrap;
     }
 
     .spinner {
@@ -1556,10 +1625,11 @@
 
   <!-- ===== Brand Group Modal (銘柄まとめ詳細) ===== -->
   <div id="brandGroupModal" class="modal-backdrop hidden">
-    <div class="modal-sheet" style="max-height:94vh;">
+    <div class="modal-sheet">
+      <div class="modal-drag-area"><div class="modal-grabber"></div></div>
       <div class="modal-header">
         <h2 id="brandGroupModalTitle">🍶 銘柄まとめ</h2>
-        <button class="btn btn-soft btn-sm" id="closeBrandGroupModalBtn">閉じる</button>
+        <span class="swipe-close-hint">↓ スライドで閉じる</span>
       </div>
       <div class="modal-body" id="brandGroupModalBody"></div>
     </div>
@@ -1567,10 +1637,11 @@
 
   <!-- ===== Advanced Filter Modal (詳細絞り込み) ===== -->
   <div id="advFilterModal" class="modal-backdrop hidden">
-    <div class="modal-sheet" style="max-height:92vh;">
+    <div class="modal-sheet has-footer">
+      <div class="modal-drag-area"><div class="modal-grabber"></div></div>
       <div class="modal-header">
         <h2>🎚️ 詳細絞り込み</h2>
-        <button class="btn btn-soft btn-sm" id="closeAdvFilterModalBtn">閉じる</button>
+        <span class="swipe-close-hint">↓ スライドで閉じる</span>
       </div>
       <div class="modal-body" id="advFilterModalBody"></div>
       <div class="modal-footer">
@@ -1583,9 +1654,10 @@
   <!-- ===== Detail & Edit Modal ===== -->
   <div id="detailModal" class="modal-backdrop hidden">
     <div class="modal-sheet">
+      <div class="modal-drag-area"><div class="modal-grabber"></div></div>
       <div class="modal-header">
         <h2 id="detailModalTitle">日本酒の詳細</h2>
-        <button class="btn btn-soft btn-sm" id="closeDetailModalBtn">閉じる</button>
+        <span class="swipe-close-hint">↓ スライドで閉じる</span>
       </div>
       <div class="modal-body" id="detailModalBody"></div>
     </div>
@@ -1593,10 +1665,11 @@
 
   <!-- ===== Full-Screen Inspection Modal ===== -->
   <div id="inspectModal" class="modal-backdrop hidden">
-    <div class="modal-sheet" style="max-height:96vh;">
+    <div class="modal-sheet">
+      <div class="modal-drag-area"><div class="modal-grabber"></div></div>
       <div class="modal-header">
         <h2 id="inspectModalTitle">✅ 全件検品・銘柄チェック</h2>
-        <button class="btn btn-soft btn-sm" id="closeInspectModalBtn">閉じる</button>
+        <span class="swipe-close-hint">↓ スライドで閉じる</span>
       </div>
       <div class="modal-body" id="inspectModalBody"></div>
     </div>
@@ -1604,7 +1677,7 @@
 
   <!-- ===== Full-Screen Photo Lightbox ===== -->
   <div id="lightbox" class="hidden">
-    <button id="lightboxClose">✕</button>
+    <div id="lightboxHint">↓ 下にスライドして閉じる</div>
     <img id="lightboxImg" src="" alt="拡大写真" />
   </div>
 
@@ -1701,6 +1774,9 @@
       imageCache: {},      // fileId -> full-res dataURL (高画質)
       thumbPending: {},
       imagePending: {},
+      thumbRetryCount: {},
+      fullRetryCount: {},
+      bypassServerImageCache: false,
       // Add Flow state
       addFrontImg: null,   // { base64, mimeType, previewUrl }
       addBackImg: null,
@@ -1922,14 +1998,16 @@
     }
 
     // =========================================================================
-    // 5. 超軽量・高速画像キャッシュ
-    //    - サムネイルのみ端末内(IndexedDB)へ永続保存（320px/軽量JPEGで常に10MB以下）
+    // 5. 超軽量・高速画像キャッシュ（黒画防止・直列縮小・自動リトライ対応）
+    //    - サムネイルのみ端末内(IndexedDB)へ永続保存（320〜360px軽量JPEGで常に10MB以下）
     //    - 高画質写真はIndexedDBへ保存せず、詳細/検品画面を閉じたらメモリから即破棄
     // =========================================================================
     const IMG_DB_NAME = 'nihonshu_kiroku_img_cache_v1';
     const IMG_STORE_NAME = 'images';
+    const THUMB_KEY_PREFIX = 't3:';
     let imgDbPromise = null;
     let legacyPurgeDone = false;
+    let shrinkQueuePromise = Promise.resolve();
 
     function openImageDb() {
       if (!('indexedDB' in window)) return Promise.resolve(null);
@@ -1947,7 +2025,7 @@
             const db = ev.target.result;
             if (!legacyPurgeDone) {
               legacyPurgeDone = true;
-              purgeLegacyFullImagesFromIdb(db);
+              purgeLegacyImagesFromIdb(db);
             }
             resolve(db);
           };
@@ -1959,8 +2037,8 @@
       return imgDbPromise;
     }
 
-    // 旧バージョンで端末に保存されていた高画質('f:')キャッシュを自動削除して10MB以下に保つ
-    function purgeLegacyFullImagesFromIdb(db) {
+    // 旧バージョンの高画質('f:')・旧サムネイル('t:')キャッシュを自動削除して黒画残存＆容量肥大を防止
+    function purgeLegacyImagesFromIdb(db) {
       if (!db) return;
       try {
         const tx = db.transaction(IMG_STORE_NAME, 'readwrite');
@@ -1970,7 +2048,7 @@
           const cursor = ev.target.result;
           if (!cursor) return;
           const k = String(cursor.key || '');
-          if (k.indexOf('f:') === 0) {
+          if (k.indexOf(THUMB_KEY_PREFIX) !== 0) {
             store.delete(cursor.key);
           }
           cursor.continue();
@@ -2010,6 +2088,22 @@
       });
     }
 
+    function idbDeleteImage(key) {
+      return openImageDb().then(function (db) {
+        if (!db) return;
+        return new Promise(function (resolve) {
+          try {
+            const tx = db.transaction(IMG_STORE_NAME, 'readwrite');
+            tx.objectStore(IMG_STORE_NAME).delete(key);
+            tx.oncomplete = function () { resolve(); };
+            tx.onerror = function () { resolve(); };
+          } catch (e) {
+            resolve();
+          }
+        });
+      });
+    }
+
     function idbClearAllImages() {
       return openImageDb().then(function (db) {
         if (!db) return;
@@ -2026,41 +2120,97 @@
       });
     }
 
-    // 万が一サーバーから大きめの画像が返っても端末保存前に必ず軽量サムネイル(約15〜25KB)へ縮小
-    function shrinkDataUrlForThumbCache(dataUrl) {
-      return new Promise(function (resolve) {
-        if (!dataUrl || dataUrl.length <= 42000) {
-          resolve(dataUrl);
-          return;
-        }
-        const img = new Image();
-        img.onload = function () {
-          try {
-            let w = img.width;
-            let h = img.height;
-            const maxSide = 340;
-            if (w > maxSide || h > maxSide) {
-              if (w >= h) {
-                h = Math.round(h * (maxSide / w));
-                w = maxSide;
-              } else {
-                w = Math.round(w * (maxSide / h));
-                h = maxSide;
-              }
+    // Canvas描画が異常（真っ黒）になっていないか25点サンプリングで検証
+    function isCanvasMostlyBlack(ctx, w, h) {
+      try {
+        let blackCount = 0;
+        let total = 0;
+        for (let gy = 1; gy <= 5; gy++) {
+          const py = Math.min(h - 1, Math.max(0, Math.floor((h * gy) / 6)));
+          for (let gx = 1; gx <= 5; gx++) {
+            const px = Math.min(w - 1, Math.max(0, Math.floor((w * gx) / 6)));
+            const pxData = ctx.getImageData(px, py, 1, 1).data;
+            total++;
+            if (pxData[0] < 6 && pxData[1] < 6 && pxData[2] < 6) {
+              blackCount++;
             }
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL('image/jpeg', 0.72));
-          } catch (e) {
-            resolve(dataUrl);
           }
-        };
-        img.onerror = function () { resolve(dataUrl); };
-        img.src = dataUrl;
+        }
+        return total > 0 && blackCount >= total - 1;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    // iPhone Safariの同時Canvas黒画バグを防ぐため、大きめ画像のみ1枚ずつ直列で安全縮小
+    function shrinkDataUrlForThumbCache(dataUrl) {
+      // Driveの360pxサムネイル（通常20〜50KB）はCanvasを通さずそのまま保存（黒画リスクゼロ＆劣化ゼロ）
+      if (!dataUrl || dataUrl.length <= 68000) {
+        return Promise.resolve(dataUrl);
+      }
+      const task = shrinkQueuePromise.then(function () {
+        return new Promise(function (resolve) {
+          const img = new Image();
+          img.onload = function () {
+            const finishDraw = function () {
+              const canvas = document.createElement('canvas');
+              try {
+                let w = img.naturalWidth || img.width;
+                let h = img.naturalHeight || img.height;
+                if (!w || !h) {
+                  resolve(dataUrl);
+                  return;
+                }
+                const maxSide = 360;
+                if (w > maxSide || h > maxSide) {
+                  if (w >= h) {
+                    h = Math.max(1, Math.round(h * (maxSide / w)));
+                    w = maxSide;
+                  } else {
+                    w = Math.max(1, Math.round(w * (maxSide / h)));
+                    h = maxSide;
+                  }
+                }
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) {
+                  resolve(dataUrl);
+                  return;
+                }
+                // 透過背景が黒になるのを防ぐため白で初期化
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, w, h);
+                ctx.drawImage(img, 0, 0, w, h);
+
+                // iOS Safariのメモリ不足等で黒描画になった場合は絶対に保存しない
+                if (isCanvasMostlyBlack(ctx, w, h)) {
+                  resolve(dataUrl);
+                  return;
+                }
+                const out = canvas.toDataURL('image/jpeg', 0.76);
+                resolve(out && out.length >= 2000 ? out : dataUrl);
+              } catch (e) {
+                resolve(dataUrl);
+              } finally {
+                // iPhone SafariのCanvasメモリを即時解放
+                canvas.width = 0;
+                canvas.height = 0;
+              }
+            };
+
+            if (typeof img.decode === 'function') {
+              img.decode().then(finishDraw).catch(finishDraw);
+            } else {
+              finishDraw();
+            }
+          };
+          img.onerror = function () { resolve(dataUrl); };
+          img.src = dataUrl;
+        });
       });
+      shrinkQueuePromise = task.catch(function () {});
+      return task;
     }
 
     // 高画質写真の一時メモリを解放（keepIdsに指定した現在表示中のみ残し、空なら全解放）
@@ -2088,15 +2238,17 @@
     const batchTimers = { thumb: null, full: null };
 
     // mode: 'thumb'（一覧用・IndexedDBへ永続保存） / 'full'（詳細・検品用・メモリ一時保持のみ）
-    function requestImages(fileIds, mode, onLoaded) {
+    function requestImages(fileIds, mode, onLoaded, forceBypass) {
       const targetMode = mode === 'thumb' ? 'thumb' : 'full';
       const pendMap = targetMode === 'thumb' ? state.thumbPending : state.imagePending;
       const toCheck = [];
 
       (fileIds || []).forEach(function (id) {
         if (!id) return;
-        if (targetMode === 'thumb' && (state.thumbCache[id] || state.imageCache[id])) return;
-        if (targetMode === 'full' && state.imageCache[id]) return;
+        if (!forceBypass) {
+          if (targetMode === 'thumb' && (state.thumbCache[id] || state.imageCache[id])) return;
+          if (targetMode === 'full' && state.imageCache[id]) return;
+        }
         if (!pendMap[id]) {
           pendMap[id] = true;
           toCheck.push(id);
@@ -2108,23 +2260,23 @@
         return;
       }
 
-      // 高画質('full')はIndexedDBを使わず直接一時取得（画面を閉じたら即破棄）
-      if (targetMode === 'full') {
-        batchQueues.full.push({ ids: toCheck, cb: onLoaded });
-        clearTimeout(batchTimers.full);
-        batchTimers.full = setTimeout(function () {
-          flushImageBatchQueue('full');
+      // 高画質('full')または強制再読込はIndexedDBを使わず直接サーバー取得
+      if (targetMode === 'full' || forceBypass) {
+        batchQueues[targetMode].push({ ids: toCheck, cb: onLoaded, bypass: Boolean(forceBypass) });
+        clearTimeout(batchTimers[targetMode]);
+        batchTimers[targetMode] = setTimeout(function () {
+          flushImageBatchQueue(targetMode);
         }, 30);
         return;
       }
 
       // サムネイル('thumb')はまず端末内 IndexedDB から0msで復元し、未保存分だけGASへ問い合わせる
       Promise.all(toCheck.map(function (id) {
-        return idbGetImage('t:' + id).then(function (val) { return { id: id, val: val }; });
+        return idbGetImage(THUMB_KEY_PREFIX + id).then(function (val) { return { id: id, val: val }; });
       })).then(function (results) {
         const missingFromDb = [];
         results.forEach(function (r) {
-          if (r.val) {
+          if (r.val && typeof r.val === 'string' && r.val.indexOf('data:image/') === 0 && r.val.length >= 2000) {
             state.thumbCache[r.id] = r.val;
             delete state.thumbPending[r.id];
             applyLoadedImageToDom(r.id, r.val, 'thumb');
@@ -2138,11 +2290,52 @@
           return;
         }
 
-        batchQueues.thumb.push({ ids: missingFromDb, cb: onLoaded });
+        batchQueues.thumb.push({ ids: missingFromDb, cb: onLoaded, bypass: false });
         clearTimeout(batchTimers.thumb);
         batchTimers.thumb = setTimeout(function () {
           flushImageBatchQueue('thumb');
-        }, 35);
+        }, 40);
+      });
+    }
+
+    function retrySingleImage(fileId, mode, ev) {
+      if (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+      }
+      if (!fileId) return;
+      const targetMode = mode === 'full' ? 'full' : 'thumb';
+      delete state.thumbCache[fileId];
+      delete state.thumbPending[fileId];
+      delete state.imageCache[fileId];
+      delete state.imagePending[fileId];
+      state.thumbRetryCount[fileId] = 0;
+      state.fullRetryCount[fileId] = 0;
+      idbDeleteImage(THUMB_KEY_PREFIX + fileId);
+
+      // ローディング表示に戻す
+      document.querySelectorAll('[data-img-id="' + fileId + '"]').forEach(function (el) {
+        const slot = el.querySelector('.img-slot');
+        if (slot) {
+          slot.innerHTML = '<div class="thumb-loading-shimmer">🍶</div>';
+        } else {
+          el.innerHTML = '<span style="color:#cbd5e1;font-size:12px;">写真再読込中...</span>';
+        }
+      });
+
+      requestImages([fileId], targetMode, null, true);
+    }
+
+    function showImageRetryInDom(fileId, mode) {
+      document.querySelectorAll('[data-img-id="' + fileId + '"]').forEach(function (el) {
+        if (getBestCachedImage(fileId, mode === 'full')) return;
+        const slot = el.querySelector('.img-slot');
+        const btnHtml = '<button type="button" class="thumb-retry-btn" onclick="retrySingleImage(\'' + escapeHtml(fileId) + '\', \'' + mode + '\', event)"><span>🔄</span><span>再読込</span></button>';
+        if (slot) {
+          slot.innerHTML = btnHtml;
+        } else {
+          el.innerHTML = btnHtml;
+        }
       });
     }
 
@@ -2152,15 +2345,17 @@
 
       const batchItems = queue.splice(0, queue.length);
       const uniqueIds = [];
+      let shouldBypass = Boolean(state.bypassServerImageCache);
       batchItems.forEach(function (item) {
+        if (item.bypass) shouldBypass = true;
         item.ids.forEach(function (id) {
           if (uniqueIds.indexOf(id) === -1) uniqueIds.push(id);
         });
       });
 
-      // サムネイルは 8枚×最大4並列 でスピーディーに表示、高画質は 2枚×2並列
-      const chunkSize = mode === 'thumb' ? 8 : 2;
-      const maxConcurrency = mode === 'thumb' ? 4 : 2;
+      // 安定性と速度のバランス最適化（GAS同時実行制限・タイムアウトを回避）
+      const chunkSize = mode === 'thumb' ? 6 : 2;
+      const maxConcurrency = 2;
       const chunks = [];
       for (let i = 0; i < uniqueIds.length; i += chunkSize) {
         chunks.push(uniqueIds.slice(i, i + chunkSize));
@@ -2168,38 +2363,52 @@
 
       const memCache = mode === 'thumb' ? state.thumbCache : state.imageCache;
       const pendMap = mode === 'thumb' ? state.thumbPending : state.imagePending;
+      const retryMap = mode === 'thumb' ? state.thumbRetryCount : state.fullRetryCount;
+      const failedIds = [];
 
       let cursor = 0;
       async function worker() {
         while (cursor < chunks.length) {
           const myChunk = chunks[cursor++];
           try {
-            const res = await apiCall('getImages', { fileIds: myChunk, mode: mode });
+            const res = await apiCall('getImages', {
+              fileIds: myChunk,
+              mode: mode,
+              bypassCache: shouldBypass,
+            });
             const imgs = res.images || {};
             myChunk.forEach(function (id) {
-              if (imgs[id]) {
-                // 詳細/検品モーダルをすでに閉じていた場合は高画質をメモリに溜めない
+              const dataUrl = imgs[id];
+              if (dataUrl && typeof dataUrl === 'string' && dataUrl.indexOf('data:image/') === 0 && dataUrl.length >= 2000) {
+                retryMap[id] = 0;
                 if (mode === 'full') {
                   const detailOpen = !$('detailModal').classList.contains('hidden');
                   const inspectOpen = !$('inspectModal').classList.contains('hidden');
                   if (detailOpen || inspectOpen) {
-                    memCache[id] = imgs[id];
-                    applyLoadedImageToDom(id, imgs[id], 'full');
+                    memCache[id] = dataUrl;
+                    applyLoadedImageToDom(id, dataUrl, 'full');
                   }
                 } else {
-                  memCache[id] = imgs[id];
-                  applyLoadedImageToDom(id, imgs[id], 'thumb');
-                  // サムネイルのみ軽量化してIndexedDBへ永続保存
-                  shrinkDataUrlForThumbCache(imgs[id]).then(function (compactUrl) {
-                    state.thumbCache[id] = compactUrl;
-                    idbPutImage('t:' + id, compactUrl);
+                  memCache[id] = dataUrl;
+                  applyLoadedImageToDom(id, dataUrl, 'thumb');
+                  // 大きめ画像のみ1枚ずつ直列で安全縮小してIndexedDBへ永続保存
+                  shrinkDataUrlForThumbCache(dataUrl).then(function (compactUrl) {
+                    if (compactUrl && compactUrl.length >= 2000) {
+                      state.thumbCache[id] = compactUrl;
+                      idbPutImage(THUMB_KEY_PREFIX + id, compactUrl);
+                    }
                   });
                 }
+              } else {
+                failedIds.push(id);
               }
               delete pendMap[id];
             });
           } catch (e) {
-            myChunk.forEach(function (id) { delete pendMap[id]; });
+            myChunk.forEach(function (id) {
+              delete pendMap[id];
+              failedIds.push(id);
+            });
           }
         }
       }
@@ -2210,23 +2419,57 @@
       }
       await Promise.all(workers);
 
+      // 失敗したIDは自動で最大2回リトライし、それでも失敗ならタップ再読込ボタンを表示
+      if (failedIds.length > 0) {
+        const retrySoon = [];
+        failedIds.forEach(function (id) {
+          const tries = retryMap[id] || 0;
+          if (tries < 2) {
+            retryMap[id] = tries + 1;
+            retrySoon.push(id);
+          } else {
+            showImageRetryInDom(id, mode);
+          }
+        });
+        if (retrySoon.length > 0) {
+          const delayMs = 1200 * (retryMap[retrySoon[0]] || 1);
+          setTimeout(function () {
+            requestImages(retrySoon, mode, null, true);
+          }, delayMs);
+        }
+      }
+
       batchItems.forEach(function (item) {
         if (typeof item.cb === 'function') item.cb();
       });
     }
 
+    function handleImgElementError(imgEl, fileId, mode) {
+      if (!imgEl || imgEl.dataset.retriedOnce === '1') {
+        showImageRetryInDom(fileId, mode);
+        return;
+      }
+      imgEl.dataset.retriedOnce = '1';
+      delete state.thumbCache[fileId];
+      delete state.imageCache[fileId];
+      idbDeleteImage(THUMB_KEY_PREFIX + fileId);
+      requestImages([fileId], mode, null, true);
+    }
+
     function applyLoadedImageToDom(fileId, dataUrl, mode) {
+      const safeId = escapeHtml(fileId);
+      const safeMode = mode === 'full' ? 'full' : 'thumb';
       document.querySelectorAll('[data-img-id="' + fileId + '"]').forEach(function (el) {
         const imgSlot = el.querySelector('.img-slot');
         if (imgSlot) {
-          if (mode === 'thumb' && el.dataset.imgQuality === 'full') return;
-          imgSlot.innerHTML = '<img src="' + dataUrl + '" alt="日本酒ラベル" loading="lazy" />';
-          el.dataset.imgQuality = mode;
+          if (safeMode === 'thumb' && el.dataset.imgQuality === 'full') return;
+          imgSlot.innerHTML = '<img src="' + dataUrl + '" alt="日本酒ラベル" loading="lazy" onerror="handleImgElementError(this, \'' + safeId + '\', \'' + safeMode + '\')" />';
+          el.dataset.imgQuality = safeMode;
         } else {
-          if (mode === 'thumb' && el.dataset.imgQuality === 'full') return;
-          el.innerHTML = '<img src="' + dataUrl + '" alt="日本酒ラベル" />' +
+          if (safeMode === 'thumb' && el.dataset.imgQuality === 'full') return;
+          el.innerHTML = '<img src="' + dataUrl + '" alt="日本酒ラベル" onerror="handleImgElementError(this, \'' + safeId + '\', \'' + safeMode + '\')" />' +
             (el.dataset.zoomable === '1' ? '<span class="zoom-hint">🔍 拡大</span>' : '');
-          el.dataset.imgQuality = mode;
+          el.dataset.imgQuality = safeMode;
         }
         if (el.dataset.zoomable === '1') {
           el.onclick = function () { openLightbox(getBestCachedImage(fileId, true)); };
@@ -2234,10 +2477,281 @@
       });
     }
 
+    // =========================================================================
+    // 5B. 下にスライドして閉じるジェスチャー（全モーダル・写真拡大ライトボックス）
+    // =========================================================================
+    function syncBodyModalLock() {
+      const modalIds = ['brandGroupModal', 'advFilterModal', 'detailModal', 'inspectModal', 'lightbox'];
+      const anyOpen = modalIds.some(function (id) {
+        const el = $(id);
+        return el && !el.classList.contains('hidden');
+      });
+      document.body.classList.toggle('modal-open', anyOpen);
+    }
+
+    function resetModalSheetVisual(backdropEl) {
+      if (!backdropEl) return;
+      backdropEl.style.transition = '';
+      backdropEl.style.backgroundColor = '';
+      const sheetEl = backdropEl.querySelector('.modal-sheet');
+      if (sheetEl) {
+        sheetEl.style.transition = '';
+        sheetEl.style.transform = '';
+      }
+    }
+
+    function attachSwipeToCloseModal(backdropEl, closeFn) {
+      if (!backdropEl) return;
+      const sheetEl = backdropEl.querySelector('.modal-sheet');
+      const bodyEl = backdropEl.querySelector('.modal-body');
+      if (!sheetEl) return;
+
+      let tracking = false;
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+      let lastY = 0;
+      let startTime = 0;
+      let startedInHeader = false;
+
+      function isInteractiveControl(target) {
+        if (!target || !target.closest) return false;
+        return Boolean(target.closest('input, textarea, select, option'));
+      }
+
+      function onStart(clientX, clientY, target) {
+        if (backdropEl.classList.contains('hidden')) return;
+        const inDragHeader = Boolean(target && target.closest && target.closest('.modal-drag-area, .modal-header'));
+        if (!inDragHeader) {
+          if (isInteractiveControl(target)) return;
+          if (target && target.closest && target.closest('.filter-row')) return;
+          if (bodyEl && bodyEl.scrollTop > 2) return;
+        }
+        tracking = true;
+        dragging = false;
+        startedInHeader = inDragHeader;
+        startX = clientX;
+        startY = clientY;
+        lastY = clientY;
+        startTime = Date.now();
+        sheetEl.style.transition = 'none';
+        backdropEl.style.transition = 'none';
+      }
+
+      function onMove(clientX, clientY, ev) {
+        if (!tracking) return;
+        const dx = clientX - startX;
+        const dy = clientY - startY;
+
+        if (!dragging) {
+          if (!startedInHeader && bodyEl && bodyEl.scrollTop > 2) {
+            tracking = false;
+            return;
+          }
+          if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+            tracking = false;
+            return;
+          }
+          if (dy > 8 && dy > Math.abs(dx) * 1.15) {
+            dragging = true;
+          } else if (dy < -8) {
+            tracking = false;
+            return;
+          } else {
+            return;
+          }
+        }
+
+        if (ev && ev.cancelable) ev.preventDefault();
+        lastY = clientY;
+        const clampedY = Math.max(0, dy);
+        sheetEl.style.transform = 'translateY(' + clampedY + 'px)';
+        const progress = Math.min(1, clampedY / 320);
+        const alpha = (0.58 * (1 - progress * 0.85)).toFixed(3);
+        backdropEl.style.backgroundColor = 'rgba(15, 23, 42, ' + alpha + ')';
+      }
+
+      function onEnd() {
+        if (!tracking) return;
+        tracking = false;
+        if (!dragging) {
+          resetModalSheetVisual(backdropEl);
+          return;
+        }
+        dragging = false;
+        const dy = Math.max(0, lastY - startY);
+        const elapsed = Math.max(1, Date.now() - startTime);
+        const velocity = dy / elapsed; // px/ms
+
+        if (dy >= 90 || (velocity >= 0.55 && dy >= 36)) {
+          sheetEl.style.transition = 'transform 0.2s ease-out';
+          backdropEl.style.transition = 'background-color 0.2s ease-out';
+          sheetEl.style.transform = 'translateY(105%)';
+          backdropEl.style.backgroundColor = 'rgba(15, 23, 42, 0)';
+          setTimeout(function () {
+            closeFn();
+            resetModalSheetVisual(backdropEl);
+          }, 195);
+        } else {
+          sheetEl.style.transition = 'transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)';
+          backdropEl.style.transition = 'background-color 0.2s ease';
+          sheetEl.style.transform = 'translateY(0)';
+          backdropEl.style.backgroundColor = '';
+          setTimeout(function () {
+            sheetEl.style.transition = '';
+            backdropEl.style.transition = '';
+          }, 210);
+        }
+      }
+
+      // Touch events (iPhone / Android)
+      sheetEl.addEventListener('touchstart', function (e) {
+        if (e.touches.length !== 1) return;
+        onStart(e.touches[0].clientX, e.touches[0].clientY, e.target);
+      }, { passive: true });
+      sheetEl.addEventListener('touchmove', function (e) {
+        if (!tracking || e.touches.length !== 1) return;
+        onMove(e.touches[0].clientX, e.touches[0].clientY, e);
+      }, { passive: false });
+      sheetEl.addEventListener('touchend', onEnd, { passive: true });
+      sheetEl.addEventListener('touchcancel', onEnd, { passive: true });
+
+      // Mouse drag on drag-area/header (PC browser support)
+      const dragTargets = sheetEl.querySelectorAll('.modal-drag-area, .modal-header');
+      dragTargets.forEach(function (el) {
+        el.addEventListener('mousedown', function (e) {
+          if (e.button !== 0) return;
+          onStart(e.clientX, e.clientY, e.target);
+        });
+      });
+      window.addEventListener('mousemove', function (e) {
+        if (!tracking) return;
+        onMove(e.clientX, e.clientY, e);
+      });
+      window.addEventListener('mouseup', onEnd);
+    }
+
     function openLightbox(src) {
       if (!src) return;
-      $('lightboxImg').src = src;
-      $('lightbox').classList.remove('hidden');
+      const lb = $('lightbox');
+      const img = $('lightboxImg');
+      lb.style.transition = '';
+      lb.style.backgroundColor = '';
+      img.style.transition = '';
+      img.style.transform = '';
+      img.style.opacity = '';
+      img.src = src;
+      lb.classList.remove('hidden');
+      syncBodyModalLock();
+    }
+
+    function closeLightbox() {
+      const lb = $('lightbox');
+      const img = $('lightboxImg');
+      lb.classList.add('hidden');
+      lb.style.transition = '';
+      lb.style.backgroundColor = '';
+      img.style.transition = '';
+      img.style.transform = '';
+      img.style.opacity = '';
+      img.src = '';
+      syncBodyModalLock();
+    }
+
+    function attachSwipeToCloseLightbox() {
+      const lb = $('lightbox');
+      const img = $('lightboxImg');
+      if (!lb || !img) return;
+
+      let tracking = false;
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+      let lastY = 0;
+      let startTime = 0;
+
+      function onStart(clientX, clientY) {
+        if (lb.classList.contains('hidden')) return;
+        tracking = true;
+        dragging = false;
+        startX = clientX;
+        startY = clientY;
+        lastY = clientY;
+        startTime = Date.now();
+        img.style.transition = 'none';
+        lb.style.transition = 'none';
+      }
+
+      function onMove(clientX, clientY, ev) {
+        if (!tracking) return;
+        const dx = clientX - startX;
+        const dy = clientY - startY;
+        if (!dragging) {
+          if (dy > 8 && dy > Math.abs(dx) * 1.1) {
+            dragging = true;
+          } else {
+            return;
+          }
+        }
+        if (ev && ev.cancelable) ev.preventDefault();
+        lastY = clientY;
+        const clampedY = Math.max(0, dy);
+        const progress = Math.min(1, clampedY / 280);
+        const scale = (1 - progress * 0.14).toFixed(3);
+        img.style.transform = 'translateY(' + clampedY + 'px) scale(' + scale + ')';
+        img.style.opacity = String((1 - progress * 0.35).toFixed(3));
+        lb.style.backgroundColor = 'rgba(0, 0, 0, ' + (0.94 * (1 - progress * 0.8)).toFixed(3) + ')';
+      }
+
+      function onEnd() {
+        if (!tracking) return;
+        tracking = false;
+        if (!dragging) {
+          img.style.transition = '';
+          lb.style.transition = '';
+          return;
+        }
+        dragging = false;
+        const dy = Math.max(0, lastY - startY);
+        const elapsed = Math.max(1, Date.now() - startTime);
+        const velocity = dy / elapsed;
+
+        if (dy >= 80 || (velocity >= 0.5 && dy >= 32)) {
+          img.style.transition = 'transform 0.18s ease-out, opacity 0.18s ease-out';
+          lb.style.transition = 'background-color 0.18s ease-out';
+          img.style.transform = 'translateY(110vh) scale(0.84)';
+          img.style.opacity = '0';
+          lb.style.backgroundColor = 'rgba(0, 0, 0, 0)';
+          setTimeout(closeLightbox, 180);
+        } else {
+          img.style.transition = 'transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease';
+          lb.style.transition = 'background-color 0.2s ease';
+          img.style.transform = 'translateY(0) scale(1)';
+          img.style.opacity = '1';
+          lb.style.backgroundColor = '';
+        }
+      }
+
+      lb.addEventListener('touchstart', function (e) {
+        if (e.touches.length !== 1) return;
+        onStart(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      lb.addEventListener('touchmove', function (e) {
+        if (!tracking || e.touches.length !== 1) return;
+        onMove(e.touches[0].clientX, e.touches[0].clientY, e);
+      }, { passive: false });
+      lb.addEventListener('touchend', onEnd, { passive: true });
+      lb.addEventListener('touchcancel', onEnd, { passive: true });
+
+      lb.addEventListener('mousedown', function (e) {
+        if (e.button !== 0) return;
+        onStart(e.clientX, e.clientY);
+      });
+      window.addEventListener('mousemove', function (e) {
+        if (!tracking) return;
+        onMove(e.clientX, e.clientY, e);
+      });
+      window.addEventListener('mouseup', onEnd);
     }
 
     // =========================================================================
@@ -2646,7 +3160,7 @@
           let thumbImgHtml = '🍶';
           if (firstId) {
             if (cachedSrc) {
-              thumbImgHtml = '<img src="' + cachedSrc + '" alt="ラベル" loading="lazy" />';
+              thumbImgHtml = '<img src="' + cachedSrc + '" alt="ラベル" loading="lazy" onerror="handleImgElementError(this, \'' + escapeHtml(firstId) + '\', \'thumb\')" />';
             } else {
               thumbImgHtml = '<div class="thumb-loading-shimmer">🍶</div>';
               idsToLoad.push(firstId);
@@ -2705,7 +3219,7 @@
         let thumbImgHtml = '🍶';
         if (firstId) {
           if (cachedSrc) {
-            thumbImgHtml = '<img src="' + cachedSrc + '" alt="ラベル" loading="lazy" />';
+            thumbImgHtml = '<img src="' + cachedSrc + '" alt="ラベル" loading="lazy" onerror="handleImgElementError(this, \'' + escapeHtml(firstId) + '\', \'thumb\')" />';
           } else {
             thumbImgHtml = '<div class="thumb-loading-shimmer">🍶</div>';
             idsToLoad.push(firstId);
@@ -2760,12 +3274,16 @@
       state.brandModalKey = brandKey;
       state.brandModalSort = 'date_desc';
       renderBrandGroupModal();
+      resetModalSheetVisual($('brandGroupModal'));
       $('brandGroupModal').classList.remove('hidden');
+      syncBodyModalLock();
     }
 
     function closeBrandGroupModal() {
       state.brandModalKey = '';
       $('brandGroupModal').classList.add('hidden');
+      resetModalSheetVisual($('brandGroupModal'));
+      syncBodyModalLock();
     }
 
     function renderBrandGroupModal() {
@@ -2818,7 +3336,7 @@
         let thumbHtml = '🍶';
         if (firstId) {
           if (cachedSrc) {
-            thumbHtml = '<img src="' + cachedSrc + '" alt="ラベル" loading="lazy" />';
+            thumbHtml = '<img src="' + cachedSrc + '" alt="ラベル" loading="lazy" onerror="handleImgElementError(this, \'' + escapeHtml(firstId) + '\', \'thumb\')" />';
           } else {
             idsToLoad.push(firstId);
           }
@@ -2951,11 +3469,15 @@
         tastes: state.advFilters.tastes.slice(),
       };
       renderAdvFilterModal();
+      resetModalSheetVisual($('advFilterModal'));
       $('advFilterModal').classList.remove('hidden');
+      syncBodyModalLock();
     }
 
     function closeAdvFilterModal() {
       $('advFilterModal').classList.add('hidden');
+      resetModalSheetVisual($('advFilterModal'));
+      syncBodyModalLock();
     }
 
     function updateAdvFilterPreviewCount() {
@@ -3600,11 +4122,15 @@
       state.detailRecordId = recordId;
       state.detailEditMode = false;
       renderDetailModal();
+      resetModalSheetVisual($('detailModal'));
       $('detailModal').classList.remove('hidden');
+      syncBodyModalLock();
     }
 
     function closeDetailModal() {
       $('detailModal').classList.add('hidden');
+      resetModalSheetVisual($('detailModal'));
+      syncBodyModalLock();
       // 詳細画面を閉じたら高画質写真をメモリから即破棄（端末容量・メモリ節約）
       if ($('inspectModal').classList.contains('hidden')) {
         releaseFullImageCache();
@@ -3761,11 +4287,15 @@
       state.inspectIndex = 0;
       state.inspectEditMode = false;
       renderInspectionModal();
+      resetModalSheetVisual($('inspectModal'));
       $('inspectModal').classList.remove('hidden');
+      syncBodyModalLock();
     }
 
     function closeInspectionModal() {
       $('inspectModal').classList.add('hidden');
+      resetModalSheetVisual($('inspectModal'));
+      syncBodyModalLock();
       // 検品画面を閉じたら高画質写真をメモリから即破棄
       if ($('detailModal').classList.contains('hidden')) {
         releaseFullImageCache();
@@ -4111,10 +4641,10 @@
         });
       }
 
-      // 詳細絞り込みモーダル
+      // 詳細絞り込みモーダル（下スライドで閉じる＋背景タップ）
       $('openAdvFilterBtn').addEventListener('click', openAdvFilterModal);
-      $('closeAdvFilterModalBtn').addEventListener('click', closeAdvFilterModal);
       $('advFilterModal').addEventListener('click', function (e) { if (e.target.id === 'advFilterModal') closeAdvFilterModal(); });
+      attachSwipeToCloseModal($('advFilterModal'), closeAdvFilterModal);
       $('resetAdvFilterBtn').addEventListener('click', function () {
         state.advDraft = { prefecture: '', shop: '', year: '', tokutei: [], methods: [], rices: [], tastes: [] };
         renderAdvFilterModal();
@@ -4125,9 +4655,9 @@
         renderListTab();
       });
 
-      // 銘柄まとめモーダル
-      $('closeBrandGroupModalBtn').addEventListener('click', closeBrandGroupModal);
+      // 銘柄まとめモーダル（下スライドで閉じる＋背景タップ）
       $('brandGroupModal').addEventListener('click', function (e) { if (e.target.id === 'brandGroupModal') closeBrandGroupModal(); });
+      attachSwipeToCloseModal($('brandGroupModal'), closeBrandGroupModal);
 
       // 表示モード切替（⊞ グリッド / ▦ 写真多め / ☰ リスト）
       const viewToggle = $('viewModeToggle');
@@ -4181,31 +4711,46 @@
       $('addShopMasterBtn').addEventListener('click', addShopMaster);
       $('recalcAllBtn').addEventListener('click', runRecalculateAll);
       $('clearImgCacheBtn').addEventListener('click', async function () {
-        if (!confirm('この端末に保存されている写真キャッシュをクリアして再読み込みしますか？')) return;
+        if (!confirm('端末とサーバーの写真キャッシュをクリアして再読み込みしますか？')) return;
         setLoading(true, '写真キャッシュをクリア中...');
         try {
           await idbClearAllImages();
           state.thumbCache = {};
           state.imageCache = {};
+          state.thumbPending = {};
+          state.imagePending = {};
+          state.thumbRetryCount = {};
+          state.fullRetryCount = {};
+          // サーバー(GAS)側キャッシュも一時的にスキップして再取得
+          state.bypassServerImageCache = true;
+          clearTimeout(window._bypassServerCacheTimer);
+          window._bypassServerCacheTimer = setTimeout(function () {
+            state.bypassServerImageCache = false;
+          }, 60000);
           renderListTab();
-          showToast('🧹 写真キャッシュをクリアしました');
+          showToast('🧹 写真キャッシュをクリアしました（再取得中）');
         } finally {
           setLoading(false);
         }
       });
       $('logoutBtn').addEventListener('click', handleLogout);
 
-      // Modals & Lightbox
-      $('closeDetailModalBtn').addEventListener('click', closeDetailModal);
+      // Modals & Lightbox（下スライドで閉じる＋背景タップ＋ESCキー）
       $('detailModal').addEventListener('click', function (e) { if (e.target.id === 'detailModal') closeDetailModal(); });
-      $('closeInspectModalBtn').addEventListener('click', closeInspectionModal);
+      attachSwipeToCloseModal($('detailModal'), closeDetailModal);
       $('inspectModal').addEventListener('click', function (e) { if (e.target.id === 'inspectModal') closeInspectionModal(); });
-      function closeLightbox() {
-        $('lightbox').classList.add('hidden');
-        $('lightboxImg').src = '';
-      }
-      $('lightboxClose').addEventListener('click', closeLightbox);
+      attachSwipeToCloseModal($('inspectModal'), closeInspectionModal);
       $('lightbox').addEventListener('click', function (e) { if (e.target.id === 'lightbox') closeLightbox(); });
+      attachSwipeToCloseLightbox();
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        if (!$('lightbox').classList.contains('hidden')) { closeLightbox(); return; }
+        if (!$('detailModal').classList.contains('hidden')) { closeDetailModal(); return; }
+        if (!$('inspectModal').classList.contains('hidden')) { closeInspectionModal(); return; }
+        if (!$('advFilterModal').classList.contains('hidden')) { closeAdvFilterModal(); return; }
+        if (!$('brandGroupModal').classList.contains('hidden')) { closeBrandGroupModal(); return; }
+      });
     }
 
     document.addEventListener('DOMContentLoaded', initApp);
