@@ -168,10 +168,14 @@
 
     /* ===== App Shell ===== */
     #appShell {
-      max-width: 720px;
+      max-width: 1180px;
       margin: 0 auto;
       min-height: 100vh;
       padding-bottom: calc(82px + var(--safe-bottom));
+    }
+    #tabAdd, #tabSettings {
+      max-width: 720px;
+      margin: 0 auto;
     }
 
     .app-header {
@@ -217,16 +221,272 @@
     }
 
     /* ===== Search & Filters (List Tab) ===== */
-    .search-box {
-      position: relative;
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
       margin-bottom: 10px;
     }
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
     .search-box input {
-      padding-left: 38px;
-      padding-right: 36px;
+      padding-left: 36px;
+      padding-right: 34px;
       border-radius: 12px;
       background: #fff;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+      font-size: 14px;
+      height: 44px;
+    }
+    .filter-open-btn {
+      flex: 0 0 auto;
+      height: 44px;
+      padding: 0 13px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    }
+    .filter-open-btn.has-active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+    .filter-count-pill {
+      background: var(--gold);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
+
+    /* Group Mode Segmented Switch (通常一覧 / 銘柄まとめ) */
+    .group-segment {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #e5e7eb;
+      padding: 3px;
+      border-radius: 11px;
+      margin-bottom: 10px;
+      gap: 3px;
+    }
+    .group-seg-btn {
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #4b5563;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .group-seg-btn.active {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Active Advanced Filter Chips Bar */
+    .active-filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .active-filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .active-filter-reset {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #fee2e2;
+      color: var(--danger);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    /* Brand Group Card extras */
+    .brand-series-preview {
+      font-size: 11px;
+      color: #4b5563;
+      margin-top: 3px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.35;
+    }
+    .mode-compact .brand-series-preview { display: none; }
+    .badge-series-cnt {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    /* Brand Group Modal */
+    .brand-modal-summary {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .brand-modal-summary-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+    .brand-modal-summary-sub {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.86);
+      margin-bottom: 10px;
+    }
+    .brand-modal-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .brand-stat-pill {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .brand-stat-pill.gold {
+      background: rgba(212, 160, 36, 0.92);
+    }
+    .brand-modal-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .brand-modal-controls select {
+      width: auto;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+    .brand-series-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .brand-series-item {
+      background: #fff;
+      border-radius: 13px;
+      padding: 10px;
+      display: flex;
+      gap: 11px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(17, 24, 39, 0.05);
+      cursor: pointer;
+    }
+    .brand-series-item:active { background: #f9fafb; }
+    .brand-series-thumb {
+      width: 68px;
+      min-width: 68px;
+      height: 88px;
+      border-radius: 9px;
+      background: #edf0f5;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9ca3af;
+      font-size: 22px;
+    }
+    .brand-series-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .brand-series-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Advanced Filter Modal */
+    .filter-section {
+      background: #fff;
+      border-radius: 13px;
+      padding: 12px 13px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+    }
+    .filter-section-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filter-section-hint {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .filter-chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .f-chip {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      font-size: 12px;
+      font-weight: 700;
+      color: #374151;
+    }
+    .f-chip.selected {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .f-chip .cnt {
+      font-size: 10.5px;
+      opacity: 0.78;
+      margin-left: 3px;
+    }
+    .modal-footer {
+      background: #fff;
+      padding: 12px 16px calc(12px + var(--safe-bottom));
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
     }
     .search-icon {
       position: absolute;
@@ -298,36 +558,93 @@
       border-radius: 8px;
     }
 
-    /* ===== Sake Cards ===== */
-    .sake-list {
+    /* ===== View Mode Switcher ===== */
+    .list-meta-right {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .view-toggle {
+      display: inline-flex;
+      background: #e5e7eb;
+      padding: 2px;
+      border-radius: 9px;
+      gap: 2px;
+    }
+    .view-btn {
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #4b5563;
+      line-height: 1.2;
+    }
+    .view-btn.active {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    /* ===== Sake Cards (Grid / Compact / List) ===== */
+    .sake-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
+    @media (min-width: 640px) {
+      .sake-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    }
+    @media (min-width: 920px) {
+      .sake-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1120px) {
+      .sake-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+
+    /* Compact Photo Grid */
+    .sake-list.mode-compact {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+    @media (min-width: 640px) {
+      .sake-list.mode-compact { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+    }
+    @media (min-width: 920px) {
+      .sake-list.mode-compact { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+
+    /* List View */
+    .sake-list.mode-list {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 820px) {
+      .sake-list.mode-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* Default Grid Card */
     .sake-card {
       background: var(--card);
       border-radius: var(--radius);
-      padding: 11px;
+      overflow: hidden;
       display: flex;
-      gap: 12px;
-      align-items: stretch;
-      box-shadow: 0 1px 4px rgba(17, 24, 39, 0.06);
+      flex-direction: column;
+      box-shadow: 0 1px 5px rgba(17, 24, 39, 0.07);
       border: 1px solid rgba(229, 231, 235, 0.9);
       cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.15s ease;
     }
-    .sake-card:active { background: #f9fafb; }
+    .sake-card:active { transform: scale(0.985); background: #f9fafb; }
     .sake-thumb {
-      width: 78px;
-      min-width: 78px;
-      height: 100px;
-      border-radius: 10px;
-      background: #edf0f5;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(135deg, #eef2f7 0%, #e2e8f0 100%);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #9ca3af;
-      font-size: 24px;
+      font-size: 28px;
       position: relative;
     }
     .sake-thumb img {
@@ -335,10 +652,49 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      animation: fadeInImg 0.18s ease-out;
     }
+    @keyframes fadeInImg {
+      from { opacity: 0.3; }
+      to { opacity: 1; }
+    }
+    .thumb-overlay-star {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(17, 24, 39, 0.68);
+      color: #fff;
+      backdrop-filter: blur(4px);
+    }
+    .thumb-overlay-star.best {
+      background: rgba(212, 160, 36, 0.95);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+    }
+    .thumb-overlay-star.good {
+      background: rgba(37, 99, 235, 0.9);
+      color: #fff;
+    }
+    .thumb-overlay-count {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(27, 48, 92, 0.82);
+      color: #fff;
+    }
+
     .sake-body {
       flex: 1;
       min-width: 0;
+      padding: 9px 10px 10px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -347,18 +703,23 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 6px;
+      gap: 4px;
     }
     .sake-brand {
-      font-size: 16px;
+      font-size: 14.5px;
       font-weight: 800;
       color: var(--navy);
       line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
       word-break: break-word;
     }
     .sake-stars {
+      display: none;
       flex: 0 0 auto;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
       padding: 2px 7px;
       border-radius: 999px;
@@ -375,7 +736,7 @@
       color: #1d4ed8;
     }
     .sake-series {
-      font-size: 13px;
+      font-size: 11.5px;
       color: #374151;
       font-weight: 600;
       margin-top: 2px;
@@ -384,7 +745,7 @@
       text-overflow: ellipsis;
     }
     .sake-brewery {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
       margin-top: 2px;
       white-space: nowrap;
@@ -394,16 +755,16 @@
     .sake-badges {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 4px;
       margin-top: 6px;
       align-items: center;
     }
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 6px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       background: #eef2f8;
       color: var(--navy);
@@ -413,11 +774,48 @@
       color: var(--muted);
       padding-left: 0;
       font-weight: 600;
+      font-size: 10.5px;
     }
     .badge-shop {
       background: #f0fdf4;
       color: #166534;
     }
+    .grid-hide { display: none; }
+
+    /* Compact mode overrides */
+    .mode-compact .sake-thumb { aspect-ratio: 1 / 1.15; }
+    .mode-compact .sake-body { padding: 6px 7px 7px; }
+    .mode-compact .sake-brand { font-size: 12px; -webkit-line-clamp: 1; }
+    .mode-compact .sake-series,
+    .mode-compact .sake-brewery,
+    .mode-compact .badge-shop,
+    .mode-compact .thumb-overlay-count { display: none; }
+    .mode-compact .sake-badges { margin-top: 2px; }
+    .mode-compact .badge-date { font-size: 9.5px; }
+    .mode-compact .thumb-overlay-star { font-size: 9.5px; padding: 1px 5px; top: 4px; left: 4px; }
+
+    /* List mode overrides */
+    .mode-list .sake-card {
+      flex-direction: row;
+      padding: 10px;
+      gap: 11px;
+      align-items: stretch;
+    }
+    .mode-list .sake-thumb {
+      width: 76px;
+      min-width: 76px;
+      height: 98px;
+      aspect-ratio: auto;
+      border-radius: 10px;
+    }
+    .mode-list .thumb-overlay-star,
+    .mode-list .thumb-overlay-count { display: none; }
+    .mode-list .sake-body { padding: 0; }
+    .mode-list .sake-brand { font-size: 15.5px; }
+    .mode-list .sake-stars { display: inline-flex; }
+    .mode-list .sake-series { font-size: 12.5px; }
+    .mode-list .sake-brewery { font-size: 12px; }
+    .mode-list .grid-hide { display: inline-flex; }
 
     /* ===== Cards & Form Sections ===== */
     .panel {
@@ -770,6 +1168,10 @@
       align-items: flex-end;
       justify-content: center;
     }
+    #brandGroupModal { z-index: 62; }
+    #advFilterModal { z-index: 64; }
+    #inspectModal { z-index: 66; }
+    #detailModal { z-index: 68; }
     .modal-sheet {
       width: 100%;
       max-width: 720px;
@@ -923,10 +1325,21 @@
 
     <!-- Tab 1: 一覧 -->
     <main id="tabList" class="tab-page">
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="銘柄・蔵元・都道府県・購入店・感想で検索..." />
-        <button class="search-clear hidden" id="searchClearBtn">✕</button>
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="複数検索OK（例: 青森 生酒 山田錦）" />
+          <button class="search-clear hidden" id="searchClearBtn">✕</button>
+        </div>
+        <button type="button" class="filter-open-btn" id="openAdvFilterBtn">
+          <span>🎚️ 絞込</span>
+          <span id="advFilterBadge" class="filter-count-pill hidden">0</span>
+        </button>
+      </div>
+
+      <div class="group-segment" id="groupModeToggle">
+        <button type="button" class="group-seg-btn active" data-group="normal">📋 通常一覧</button>
+        <button type="button" class="group-seg-btn" data-group="brand">🍶 銘柄まとめ</button>
       </div>
 
       <div class="filter-row" id="filterRow">
@@ -938,14 +1351,25 @@
         <button class="chip" data-filter="ori">おりがらみ</button>
       </div>
 
+      <div id="activeFiltersBar" class="active-filters-bar hidden"></div>
+
       <div class="list-meta-bar">
         <span id="listCountText">0件表示</span>
-        <select id="sortSelect">
-          <option value="date_desc">飲んだ日が新しい順</option>
-          <option value="date_asc">飲んだ日が古い順</option>
-          <option value="rating_desc">評価が高い順</option>
-          <option value="brand_asc">銘柄名順</option>
-        </select>
+        <div class="list-meta-right">
+          <div class="view-toggle" id="viewModeToggle" aria-label="表示切替">
+            <button type="button" class="view-btn active" data-view="grid" title="カード表示（スマホ2列・PC4列）">⊞</button>
+            <button type="button" class="view-btn" data-view="compact" title="写真多め（スマホ3列・PC6列）">▦</button>
+            <button type="button" class="view-btn" data-view="list" title="横長リスト表示">☰</button>
+          </div>
+          <select id="sortSelect">
+            <option value="date_desc">新しい順</option>
+            <option value="date_asc">古い順</option>
+            <option value="rating_desc">評価が高い順</option>
+            <option value="count_desc">回数が多い順</option>
+            <option value="pref_asc">都道府県順</option>
+            <option value="brand_asc">銘柄名順</option>
+          </select>
+        </div>
       </div>
 
       <div id="sakeListContainer" class="sake-list"></div>
@@ -1076,6 +1500,7 @@
           スプレッドシートを直接編集した場合、記録IDや「何回目か」のカウントを最新状態へ再計算できます。
         </p>
         <button class="btn btn-soft btn-block" id="recalcAllBtn">記録ID・銘柄回数をすべて再計算</button>
+        <button class="btn btn-outline btn-block" id="clearImgCacheBtn" style="margin-top:8px;">🧹 端末内の写真キャッシュをクリア</button>
       </section>
 
       <!-- アカウント -->
@@ -1112,6 +1537,32 @@
         </button>
       </div>
     </nav>
+  </div>
+
+  <!-- ===== Brand Group Modal (銘柄まとめ詳細) ===== -->
+  <div id="brandGroupModal" class="modal-backdrop hidden">
+    <div class="modal-sheet" style="max-height:94vh;">
+      <div class="modal-header">
+        <h2 id="brandGroupModalTitle">🍶 銘柄まとめ</h2>
+        <button class="btn btn-soft btn-sm" id="closeBrandGroupModalBtn">閉じる</button>
+      </div>
+      <div class="modal-body" id="brandGroupModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ===== Advanced Filter Modal (詳細絞り込み) ===== -->
+  <div id="advFilterModal" class="modal-backdrop hidden">
+    <div class="modal-sheet" style="max-height:92vh;">
+      <div class="modal-header">
+        <h2>🎚️ 詳細絞り込み</h2>
+        <button class="btn btn-soft btn-sm" id="closeAdvFilterModalBtn">閉じる</button>
+      </div>
+      <div class="modal-body" id="advFilterModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="resetAdvFilterBtn" style="flex:0 0 36%;">リセット</button>
+        <button type="button" class="btn btn-primary" id="applyAdvFilterBtn" style="flex:1;">この条件で表示</button>
+      </div>
+    </div>
   </div>
 
   <!-- ===== Detail & Edit Modal ===== -->
@@ -1155,13 +1606,40 @@
     // =========================================================================
     const APP_CONFIG = {
       // GASを「ウェブアプリ」としてデプロイしたURL（https://script.google.com/macros/s/.../exec）
-      GAS_API_URL: 'https://script.google.com/macros/s/AKfycbxHVw76pQRwb39z5I4KqjI8VIq4Wh-m9jNXomuEKKjymAhRQuqFsuDOIhmEzR-BX03qRQ/exec',
+      GAS_API_URL: 'ここにGASのウェブアプリURLを貼り付け',
 
       // 既存のOAuthクライアントID（wktshg.github.io で利用中のものをそのまま貼り付け）
-      GOOGLE_CLIENT_ID: '845371976716-agdsed0c2ksl1dhf090j79rrvobt4bgj.apps.googleusercontent.com',
+      GOOGLE_CLIENT_ID: 'ここに既存のOAuthクライアントIDを貼り付け',
     };
 
     const SESSION_STORAGE_KEY = 'nihonshu_kiroku_session_v1';
+    const VIEW_MODE_STORAGE_KEY = 'nihonshu_kiroku_view_mode_v1';
+    const GROUP_MODE_STORAGE_KEY = 'nihonshu_kiroku_group_mode_v1';
+
+    // 北から南への都道府県順（都道府県ソート・絞り込み用）
+    const PREFECTURE_ORDER = [
+      '北海道', '青森県', '岩手県', '宮城県', '秋田県', '山形県', '福島県',
+      '茨城県', '栃木県', '群馬県', '埼玉県', '千葉県', '東京都', '神奈川県',
+      '新潟県', '富山県', '石川県', '福井県', '山梨県', '長野県',
+      '岐阜県', '静岡県', '愛知県', '三重県',
+      '滋賀県', '京都府', '大阪府', '兵庫県', '奈良県', '和歌山県',
+      '鳥取県', '島根県', '岡山県', '広島県', '山口県',
+      '徳島県', '香川県', '愛媛県', '高知県',
+      '福岡県', '佐賀県', '長崎県', '熊本県', '大分県', '宮崎県', '鹿児島県', '沖縄県'
+    ];
+
+    // 主な酒米辞書（酒米・精米歩合欄からの自動抽出用）
+    const SAKE_RICE_DICTIONARY = [
+      '赤磐雄町', '備前雄町', '改良雄町', '山田錦', '雄町', '愛山', '美山錦', '五百万石',
+      '出羽燦々', '出羽の里', '雪女神', 'ひとごこち', '山恵錦', '金紋錦', '美郷錦',
+      '秋田酒こまち', '一穂積', '華吹雪', '華想い', 'まっしぐら', '吟ぎんが', '結の香',
+      '蔵の華', '夢の香', '福乃香', 'きたしずく', '彗星', '吟風', '越淡麗', 'たかね錦',
+      '一本〆', '亀の尾', '短稈渡船', '渡船', '山田穂', '八反錦', '千本錦', '雄山錦',
+      'さけ武蔵', '祝', '神力', '朝日', '総の舞', '若水', '夢吟香', '兵庫夢錦', '兵庫北錦',
+      '吟のいろは', '吟のさと', 'レイホウ', '西都の雫', '佐香錦', '羽州誉', '酒未来',
+      '龍の落とし子', '愛国', '玉栄', '白鶴錦', '神の穂', '誉富士', '吟吹雪', '百万石乃白',
+      '石川門', 'さかほまれ', '越の雫', 'コシヒカリ', 'ササニシキ'
+    ];
     const TOKUTEI_OPTIONS = [
       '', '純米大吟醸', '純米吟醸', '特別純米', '純米',
       '大吟醸', '吟醸', '特別本醸造', '本醸造', '普通酒', 'その他', '不明'
@@ -1189,9 +1667,25 @@
       activeTab: 'list',
       filter: 'all',
       sort: 'date_desc',
+      viewMode: localStorage.getItem(VIEW_MODE_STORAGE_KEY) || 'grid',
+      groupMode: localStorage.getItem(GROUP_MODE_STORAGE_KEY) || 'normal', // 'normal' | 'brand'
       searchQuery: '',
-      imageCache: {},      // fileId -> dataURL
-      imagePending: {},    // fileId -> true
+      advFilters: {
+        prefecture: '',
+        shop: '',
+        year: '',
+        tokutei: [],
+        methods: [],
+        rices: [],
+        tastes: [],
+      },
+      advDraft: null,
+      brandModalKey: '',
+      brandModalSort: 'date_desc',
+      thumbCache: {},      // fileId -> thumbnail dataURL (軽量)
+      imageCache: {},      // fileId -> full-res dataURL (高画質)
+      thumbPending: {},
+      imagePending: {},
       // Add Flow state
       addFrontImg: null,   // { base64, mimeType, previewUrl }
       addBackImg: null,
@@ -1413,33 +1907,147 @@
     }
 
     // =========================================================================
-    // 5. 非公開写真の認証済みバッチ読み込み＆キャッシュ
+    // 5. 高速画像キャッシュ（IndexedDB永続保存 ＋ 軽量サムネイル ＋ 並列読込）
     // =========================================================================
-    let imageBatchQueue = [];
-    let imageBatchTimer = null;
+    const IMG_DB_NAME = 'nihonshu_kiroku_img_cache_v1';
+    const IMG_STORE_NAME = 'images';
+    let imgDbPromise = null;
 
-    function requestImages(fileIds, onLoaded) {
-      const missing = [];
-      (fileIds || []).forEach(function (id) {
-        if (!id) return;
-        if (!state.imageCache[id] && !state.imagePending[id]) {
-          state.imagePending[id] = true;
-          missing.push(id);
+    function openImageDb() {
+      if (!('indexedDB' in window)) return Promise.resolve(null);
+      if (imgDbPromise) return imgDbPromise;
+      imgDbPromise = new Promise(function (resolve) {
+        try {
+          const req = indexedDB.open(IMG_DB_NAME, 1);
+          req.onupgradeneeded = function (ev) {
+            const db = ev.target.result;
+            if (!db.objectStoreNames.contains(IMG_STORE_NAME)) {
+              db.createObjectStore(IMG_STORE_NAME);
+            }
+          };
+          req.onsuccess = function (ev) { resolve(ev.target.result); };
+          req.onerror = function () { resolve(null); };
+        } catch (e) {
+          resolve(null);
         }
       });
-      if (missing.length === 0) {
+      return imgDbPromise;
+    }
+
+    function idbGetImage(key) {
+      return openImageDb().then(function (db) {
+        if (!db) return null;
+        return new Promise(function (resolve) {
+          try {
+            const tx = db.transaction(IMG_STORE_NAME, 'readonly');
+            const req = tx.objectStore(IMG_STORE_NAME).get(key);
+            req.onsuccess = function () { resolve(req.result || null); };
+            req.onerror = function () { resolve(null); };
+          } catch (e) {
+            resolve(null);
+          }
+        });
+      });
+    }
+
+    function idbPutImage(key, dataUrl) {
+      return openImageDb().then(function (db) {
+        if (!db || !dataUrl) return;
+        return new Promise(function (resolve) {
+          try {
+            const tx = db.transaction(IMG_STORE_NAME, 'readwrite');
+            tx.objectStore(IMG_STORE_NAME).put(dataUrl, key);
+            tx.oncomplete = function () { resolve(); };
+            tx.onerror = function () { resolve(); };
+          } catch (e) {
+            resolve();
+          }
+        });
+      });
+    }
+
+    function idbClearAllImages() {
+      return openImageDb().then(function (db) {
+        if (!db) return;
+        return new Promise(function (resolve) {
+          try {
+            const tx = db.transaction(IMG_STORE_NAME, 'readwrite');
+            tx.objectStore(IMG_STORE_NAME).clear();
+            tx.oncomplete = function () { resolve(); };
+            tx.onerror = function () { resolve(); };
+          } catch (e) {
+            resolve();
+          }
+        });
+      });
+    }
+
+    function getBestCachedImage(fileId, preferFull) {
+      if (preferFull) {
+        return state.imageCache[fileId] || state.thumbCache[fileId] || '';
+      }
+      return state.thumbCache[fileId] || state.imageCache[fileId] || '';
+    }
+
+    const batchQueues = { thumb: [], full: [] };
+    const batchTimers = { thumb: null, full: null };
+
+    // mode: 'thumb'（一覧用の軽量高速サムネイル） / 'full'（詳細・検品用の高画質）
+    function requestImages(fileIds, mode, onLoaded) {
+      const targetMode = mode === 'thumb' ? 'thumb' : 'full';
+      const memCache = targetMode === 'thumb' ? state.thumbCache : state.imageCache;
+      const pendMap = targetMode === 'thumb' ? state.thumbPending : state.imagePending;
+      const toCheck = [];
+
+      (fileIds || []).forEach(function (id) {
+        if (!id) return;
+        if (targetMode === 'thumb' && (state.thumbCache[id] || state.imageCache[id])) return;
+        if (targetMode === 'full' && state.imageCache[id]) return;
+        if (!pendMap[id]) {
+          pendMap[id] = true;
+          toCheck.push(id);
+        }
+      });
+
+      if (toCheck.length === 0) {
         if (onLoaded) onLoaded();
         return;
       }
 
-      imageBatchQueue.push({ ids: missing, cb: onLoaded });
-      clearTimeout(imageBatchTimer);
-      imageBatchTimer = setTimeout(flushImageBatchQueue, 80);
+      // まず端末内 IndexedDB から0msで復元し、未保存分だけGASへ問い合わせる
+      Promise.all(toCheck.map(function (id) {
+        const key = (targetMode === 'thumb' ? 't:' : 'f:') + id;
+        return idbGetImage(key).then(function (val) { return { id: id, val: val }; });
+      })).then(function (results) {
+        const missingFromDb = [];
+        results.forEach(function (r) {
+          if (r.val) {
+            memCache[r.id] = r.val;
+            delete pendMap[r.id];
+            applyLoadedImageToDom(r.id, r.val, targetMode);
+          } else {
+            missingFromDb.push(r.id);
+          }
+        });
+
+        if (missingFromDb.length === 0) {
+          if (onLoaded) onLoaded();
+          return;
+        }
+
+        batchQueues[targetMode].push({ ids: missingFromDb, cb: onLoaded });
+        clearTimeout(batchTimers[targetMode]);
+        batchTimers[targetMode] = setTimeout(function () {
+          flushImageBatchQueue(targetMode);
+        }, 50);
+      });
     }
 
-    async function flushImageBatchQueue() {
-      if (imageBatchQueue.length === 0) return;
-      const batchItems = imageBatchQueue.splice(0, imageBatchQueue.length);
+    async function flushImageBatchQueue(mode) {
+      const queue = batchQueues[mode];
+      if (!queue || queue.length === 0) return;
+
+      const batchItems = queue.splice(0, queue.length);
       const uniqueIds = [];
       batchItems.forEach(function (item) {
         item.ids.forEach(function (id) {
@@ -1447,35 +2055,65 @@
         });
       });
 
-      // GASの1回上限(最大6枚ずつ)に分けて取得
-      for (let i = 0; i < uniqueIds.length; i += 6) {
-        const chunk = uniqueIds.slice(i, i + 6);
-        try {
-          const res = await apiCall('getImages', { fileIds: chunk });
-          const imgs = res.images || {};
-          chunk.forEach(function (id) {
-            if (imgs[id]) {
-              state.imageCache[id] = imgs[id];
-              applyLoadedImageToDom(id, imgs[id]);
-            }
-            delete state.imagePending[id];
-          });
-        } catch (e) {
-          chunk.forEach(function (id) { delete state.imagePending[id]; });
+      const chunkSize = mode === 'thumb' ? 12 : 4;
+      const maxConcurrency = mode === 'thumb' ? 3 : 2;
+      const chunks = [];
+      for (let i = 0; i < uniqueIds.length; i += chunkSize) {
+        chunks.push(uniqueIds.slice(i, i + chunkSize));
+      }
+
+      const memCache = mode === 'thumb' ? state.thumbCache : state.imageCache;
+      const pendMap = mode === 'thumb' ? state.thumbPending : state.imagePending;
+      const keyPrefix = mode === 'thumb' ? 't:' : 'f:';
+
+      let cursor = 0;
+      async function worker() {
+        while (cursor < chunks.length) {
+          const myChunk = chunks[cursor++];
+          try {
+            const res = await apiCall('getImages', { fileIds: myChunk, mode: mode });
+            const imgs = res.images || {};
+            myChunk.forEach(function (id) {
+              if (imgs[id]) {
+                memCache[id] = imgs[id];
+                idbPutImage(keyPrefix + id, imgs[id]);
+                applyLoadedImageToDom(id, imgs[id], mode);
+              }
+              delete pendMap[id];
+            });
+          } catch (e) {
+            myChunk.forEach(function (id) { delete pendMap[id]; });
+          }
         }
       }
+
+      const workers = [];
+      for (let w = 0; w < Math.min(maxConcurrency, chunks.length); w++) {
+        workers.push(worker());
+      }
+      await Promise.all(workers);
 
       batchItems.forEach(function (item) {
         if (typeof item.cb === 'function') item.cb();
       });
     }
 
-    function applyLoadedImageToDom(fileId, dataUrl) {
+    function applyLoadedImageToDom(fileId, dataUrl, mode) {
       document.querySelectorAll('[data-img-id="' + fileId + '"]').forEach(function (el) {
-        el.innerHTML = '<img src="' + dataUrl + '" alt="日本酒ラベル" />';
+        const imgSlot = el.querySelector('.img-slot');
+        if (imgSlot) {
+          // 既に高画質が表示済みならサムネイルで上書きしない
+          if (mode === 'thumb' && el.dataset.imgQuality === 'full') return;
+          imgSlot.innerHTML = '<img src="' + dataUrl + '" alt="日本酒ラベル" loading="lazy" />';
+          el.dataset.imgQuality = mode;
+        } else {
+          if (mode === 'thumb' && el.dataset.imgQuality === 'full') return;
+          el.innerHTML = '<img src="' + dataUrl + '" alt="日本酒ラベル" />' +
+            (el.dataset.zoomable === '1' ? '<span class="zoom-hint">🔍 拡大</span>' : '');
+          el.dataset.imgQuality = mode;
+        }
         if (el.dataset.zoomable === '1') {
-          el.innerHTML += '<span class="zoom-hint">🔍 拡大</span>';
-          el.onclick = function () { openLightbox(dataUrl); };
+          el.onclick = function () { openLightbox(getBestCachedImage(fileId, true)); };
         }
       });
     }
@@ -1493,6 +2131,9 @@
       renderHeader();
       renderListTab();
       renderSettingsTab();
+      if (state.brandModalKey && !$('brandGroupModal').classList.contains('hidden')) {
+        renderBrandGroupModal();
+      }
     }
 
     function renderHeader() {
@@ -1522,30 +2163,133 @@
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    function getFilteredLogs() {
-      const q = state.searchQuery.trim().toLowerCase();
+    function normText(str) {
+      return String(str === null || str === undefined ? '' : str).normalize('NFKC').toLowerCase();
+    }
+
+    function normKey(str) {
+      return normText(str).replace(/\s+/g, '').trim();
+    }
+
+    function getPrefectureIndex(pref) {
+      const p = String(pref || '').trim();
+      if (!p) return 999;
+      let idx = PREFECTURE_ORDER.indexOf(p);
+      if (idx !== -1) return idx;
+      for (let i = 0; i < PREFECTURE_ORDER.length; i++) {
+        const base = PREFECTURE_ORDER[i].replace(/[都道府県]$/, '');
+        if (p === base || p.indexOf(base) === 0) return i;
+      }
+      return 998;
+    }
+
+    function extractRiceNamesFromText(text) {
+      const raw = String(text || '').normalize('NFKC').trim();
+      if (!raw) return [];
+      const found = [];
+      // 1. 既知の酒米辞書から長い名前優先でマッチ
+      SAKE_RICE_DICTIONARY.forEach(function (rice) {
+        if (raw.indexOf(rice) !== -1) {
+          // 既に部分一致の上位名（例: 赤磐雄町 が入ったあとに 雄町）を入れたいか:
+          // 雄町で検索したときに赤磐雄町もヒットしてほしいため両方保持するか、表示用には辞書名を入れる
+          if (found.indexOf(rice) === -1) found.push(rice);
+        }
+      });
+      if (found.length > 0) return found;
+
+      // 2. 辞書にないローカル酒米を「〇〇 50%」形式から自動抽出
+      const stripped = raw
+        .replace(/精米歩合|麹米|掛米|使用米|原料米|全量|100%|国産米?|日本産米?|自社栽培米?|契約栽培米?|他|など/g, ' ')
+        .replace(/[0-9]+(?:\.[0-9]+)?\s*[%％]/g, ' ')
+        .replace(/[()（）:：・,、\/／\-]/g, ' ');
+      stripped.split(/\s+/).forEach(function (tok) {
+        const t = tok.trim();
+        if (t.length >= 2 && t.length <= 12 && !/^[0-9]+$/.test(t) && found.indexOf(t) === -1) {
+          found.push(t);
+        }
+      });
+      return found;
+    }
+
+    function countActiveAdvFilters(adv) {
+      const f = adv || state.advFilters;
+      let n = 0;
+      if (f.prefecture) n++;
+      if (f.shop) n++;
+      if (f.year) n++;
+      n += (f.tokutei || []).length;
+      n += (f.methods || []).length;
+      n += (f.rices || []).length;
+      n += (f.tastes || []).length;
+      return n;
+    }
+
+    function buildBrandTotalCountMap(logs) {
+      const map = {};
+      (logs || []).forEach(function (item) {
+        const k = normKey(item.brand) || '__unknown__';
+        map[k] = (map[k] || 0) + 1;
+      });
+      return map;
+    }
+
+    function getFilteredLogs(overrideAdv) {
+      const adv = overrideAdv || state.advFilters;
+      const keywords = normText(state.searchQuery).trim().split(/[\s\u3000]+/).filter(Boolean);
+
       let list = state.logs.filter(function (item) {
+        // クイックチップ
         if (state.filter === 'best' && item.rating !== 3) return false;
         if (state.filter === 'rating2' && item.rating !== 2) return false;
         if (state.filter === 'rating1' && item.rating !== 1) return false;
         if (state.filter === 'nama') {
-          const t = (item.methodTags + ' ' + item.seriesSubname).toLowerCase();
+          const t = normText(item.methodTags + ' ' + item.seriesSubname);
           if (t.indexOf('生') === -1 && t.indexOf('無濾過') === -1) return false;
         }
         if (state.filter === 'ori') {
-          const t = (item.methodTags + ' ' + item.seriesSubname).toLowerCase();
+          const t = normText(item.methodTags + ' ' + item.seriesSubname);
           if (t.indexOf('おりがらみ') === -1 && t.indexOf('にごり') === -1) return false;
         }
-        if (q) {
-          const hay = [
+
+        // 詳細絞り込み (B & D)
+        if (adv.prefecture && normKey(item.prefecture) !== normKey(adv.prefecture)) return false;
+        if (adv.shop && normKey(item.shop) !== normKey(adv.shop)) return false;
+        if (adv.year && String(item.drankDate || '').slice(0, 4) !== adv.year) return false;
+        if (adv.tokutei && adv.tokutei.length > 0) {
+          if (adv.tokutei.indexOf(item.tokuteiMeisho) === -1) return false;
+        }
+        if (adv.methods && adv.methods.length > 0) {
+          const mt = normText(item.methodTags + ' ' + item.seriesSubname);
+          const allOk = adv.methods.every(function (m) { return mt.indexOf(normText(m)) !== -1; });
+          if (!allOk) return false;
+        }
+        if (adv.rices && adv.rices.length > 0) {
+          const rt = normText(item.riceAndPolishing + ' ' + item.seriesSubname + ' ' + item.memo);
+          const anyRice = adv.rices.some(function (r) { return rt.indexOf(normText(r)) !== -1; });
+          if (!anyRice) return false;
+        }
+        if (adv.tastes && adv.tastes.length > 0) {
+          const tt = normText(item.tasteTags + ' ' + item.memo);
+          const anyTaste = adv.tastes.some(function (t) { return tt.indexOf(normText(t)) !== -1; });
+          if (!anyTaste) return false;
+        }
+
+        // スペース区切り複数語 AND 検索 (A)
+        if (keywords.length > 0) {
+          const hay = normText([
             item.brand, item.seriesSubname, item.brewery, item.prefecture,
             item.municipality, item.tokuteiMeisho, item.methodTags,
-            item.riceAndPolishing, item.shop, item.tasteTags, item.memo, item.drankDate
-          ].join(' ').toLowerCase();
-          if (hay.indexOf(q) === -1) return false;
+            item.riceAndPolishing, item.shop, item.scene, item.volume,
+            item.tasteTags, item.memo, item.drankDate
+          ].join(' '));
+          for (let i = 0; i < keywords.length; i++) {
+            if (hay.indexOf(keywords[i]) === -1) return false;
+          }
         }
         return true;
       });
+
+      const brandTotals = state.sort === 'count_desc' ? buildBrandTotalCountMap(state.logs) : null;
 
       list.sort(function (a, b) {
         if (state.sort === 'date_desc') {
@@ -1557,6 +2301,20 @@
         if (state.sort === 'rating_desc') {
           return (b.rating - a.rating) || (b.drankDate || '').localeCompare(a.drankDate || '');
         }
+        if (state.sort === 'count_desc') {
+          const ca = brandTotals[normKey(a.brand) || '__unknown__'] || 0;
+          const cb = brandTotals[normKey(b.brand) || '__unknown__'] || 0;
+          if (cb !== ca) return cb - ca;
+          const bCmp = (a.brand || '').localeCompare(b.brand || '', 'ja');
+          if (bCmp !== 0) return bCmp;
+          return (b.drankDate || '').localeCompare(a.drankDate || '');
+        }
+        if (state.sort === 'pref_asc') {
+          const pa = getPrefectureIndex(a.prefecture);
+          const pb = getPrefectureIndex(b.prefecture);
+          if (pa !== pb) return pa - pb;
+          return (a.brand || '').localeCompare(b.brand || '', 'ja') || (b.drankDate || '').localeCompare(a.drankDate || '');
+        }
         if (state.sort === 'brand_asc') {
           return (a.brand || '').localeCompare(b.brand || '', 'ja') || (b.drankDate || '').localeCompare(a.drankDate || '');
         }
@@ -1565,35 +2323,280 @@
       return list;
     }
 
+    function buildBrandGroups(filteredLogs) {
+      const map = {};
+      const order = [];
+
+      filteredLogs.forEach(function (item) {
+        const key = normKey(item.brand) || '__unknown__';
+        if (!map[key]) {
+          map[key] = {
+            brandKey: key,
+            brandName: item.brand || '（銘柄未設定）',
+            items: [],
+            totalCount: 0,
+            bestCount: 0,
+            maxRating: 1,
+            latestDate: '',
+            oldestDate: '',
+            brewery: '',
+            prefecture: '',
+            municipality: '',
+            seriesNames: [],
+            repPhotoId: '',
+            repPhotoRating: -1,
+            repPhotoDate: '',
+          };
+          order.push(key);
+        }
+        const g = map[key];
+        g.items.push(item);
+        g.totalCount++;
+        if (item.rating === 3) g.bestCount++;
+        if (item.rating > g.maxRating) g.maxRating = item.rating;
+        if (!g.latestDate || (item.drankDate && item.drankDate > g.latestDate)) g.latestDate = item.drankDate;
+        if (!g.oldestDate || (item.drankDate && item.drankDate < g.oldestDate)) g.oldestDate = item.drankDate;
+        if (!g.brewery && item.brewery) g.brewery = item.brewery;
+        if (!g.prefecture && item.prefecture) g.prefecture = item.prefecture;
+        if (!g.municipality && item.municipality) g.municipality = item.municipality;
+
+        const sLabel = item.seriesSubname || item.tokuteiMeisho || '';
+        if (sLabel && g.seriesNames.indexOf(sLabel) === -1) {
+          g.seriesNames.push(sLabel);
+        }
+
+        // 代表写真: ★が高いものを優先、同評価なら最新日の写真
+        const pid = item.photoIds && item.photoIds[0] ? item.photoIds[0] : '';
+        if (pid) {
+          if (
+            !g.repPhotoId ||
+            item.rating > g.repPhotoRating ||
+            (item.rating === g.repPhotoRating && (item.drankDate || '') >= g.repPhotoDate)
+          ) {
+            g.repPhotoId = pid;
+            g.repPhotoRating = item.rating;
+            g.repPhotoDate = item.drankDate || '';
+          }
+        }
+      });
+
+      const groups = order.map(function (k) { return map[k]; });
+      groups.sort(function (a, b) {
+        if (state.sort === 'date_desc') {
+          return (b.latestDate || '').localeCompare(a.latestDate || '') || (b.totalCount - a.totalCount);
+        }
+        if (state.sort === 'date_asc') {
+          return (a.oldestDate || '').localeCompare(b.oldestDate || '') || (a.brandName || '').localeCompare(b.brandName || '', 'ja');
+        }
+        if (state.sort === 'rating_desc') {
+          return (b.maxRating - a.maxRating) || (b.bestCount - a.bestCount) || (b.totalCount - a.totalCount) || (b.latestDate || '').localeCompare(a.latestDate || '');
+        }
+        if (state.sort === 'count_desc') {
+          return (b.totalCount - a.totalCount) || (b.bestCount - a.bestCount) || (b.latestDate || '').localeCompare(a.latestDate || '');
+        }
+        if (state.sort === 'pref_asc') {
+          const pa = getPrefectureIndex(a.prefecture);
+          const pb = getPrefectureIndex(b.prefecture);
+          if (pa !== pb) return pa - pb;
+          return (a.brandName || '').localeCompare(b.brandName || '', 'ja');
+        }
+        if (state.sort === 'brand_asc') {
+          return (a.brandName || '').localeCompare(b.brandName || '', 'ja');
+        }
+        return 0;
+      });
+      return groups;
+    }
+
+    function renderActiveFiltersBar() {
+      const f = state.advFilters;
+      const cnt = countActiveAdvFilters(f);
+      const btn = $('openAdvFilterBtn');
+      const badge = $('advFilterBadge');
+      btn.classList.toggle('has-active', cnt > 0);
+      badge.classList.toggle('hidden', cnt === 0);
+      badge.textContent = String(cnt);
+
+      const bar = $('activeFiltersBar');
+      if (cnt === 0) {
+        bar.classList.add('hidden');
+        bar.innerHTML = '';
+        return;
+      }
+
+      const pills = [];
+      if (f.prefecture) pills.push({ type: 'prefecture', val: f.prefecture, label: '📍 ' + f.prefecture });
+      if (f.year) pills.push({ type: 'year', val: f.year, label: '📅 ' + f.year + '年' });
+      if (f.shop) pills.push({ type: 'shop', val: f.shop, label: '🏪 ' + f.shop });
+      f.tokutei.forEach(function (v) { pills.push({ type: 'tokutei', val: v, label: '🍶 ' + v }); });
+      f.methods.forEach(function (v) { pills.push({ type: 'methods', val: v, label: '🏷️ ' + v }); });
+      f.rices.forEach(function (v) { pills.push({ type: 'rices', val: v, label: '🌾 ' + v }); });
+      f.tastes.forEach(function (v) { pills.push({ type: 'tastes', val: v, label: '✨ ' + v }); });
+
+      bar.innerHTML = pills.map(function (p, idx) {
+        return '<button type="button" class="active-filter-pill" data-rm-pill="' + idx + '">' + escapeHtml(p.label) + ' ✕</button>';
+      }).join('') + '<button type="button" class="active-filter-reset" id="clearAllAdvInlineBtn">すべて解除</button>';
+      bar.classList.remove('hidden');
+
+      bar.querySelectorAll('[data-rm-pill]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          const p = pills[Number(el.dataset.rmPill)];
+          if (!p) return;
+          if (p.type === 'prefecture' || p.type === 'year' || p.type === 'shop') {
+            state.advFilters[p.type] = '';
+          } else {
+            state.advFilters[p.type] = state.advFilters[p.type].filter(function (x) { return x !== p.val; });
+          }
+          renderListTab();
+        });
+      });
+      $('clearAllAdvInlineBtn').addEventListener('click', function () {
+        resetAdvFiltersState();
+        renderListTab();
+      });
+    }
+
+    function resetAdvFiltersState() {
+      state.advFilters = {
+        prefecture: '',
+        shop: '',
+        year: '',
+        tokutei: [],
+        methods: [],
+        rices: [],
+        tastes: [],
+      };
+    }
+
+    function attachThumbLazyObserver(container, idsToLoad) {
+      if (idsToLoad.length === 0) return;
+      if ('IntersectionObserver' in window) {
+        if (window._sakeThumbObserver) window._sakeThumbObserver.disconnect();
+        window._sakeThumbObserver = new IntersectionObserver(function (entries, obs) {
+          const visibleIds = [];
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const fid = entry.target.dataset.imgId;
+              if (fid && !getBestCachedImage(fid, false)) visibleIds.push(fid);
+              obs.unobserve(entry.target);
+            }
+          });
+          if (visibleIds.length > 0) requestImages(visibleIds, 'thumb');
+        }, { rootMargin: '320px 0px' });
+
+        container.querySelectorAll('[data-img-id]').forEach(function (el) {
+          if (!getBestCachedImage(el.dataset.imgId, false)) {
+            window._sakeThumbObserver.observe(el);
+          }
+        });
+      } else {
+        requestImages(idsToLoad.slice(0, 36), 'thumb');
+      }
+    }
+
     function renderListTab() {
+      renderActiveFiltersBar();
       const list = getFilteredLogs();
-      $('listCountText').textContent = list.length + '件表示';
       const container = $('sakeListContainer');
 
+      // 表示モードクラス適用（grid / compact / list）
+      container.classList.remove('mode-grid', 'mode-compact', 'mode-list');
+      container.classList.add('mode-' + state.viewMode);
+
       if (list.length === 0) {
-        container.innerHTML = '<div class="empty-state"><div style="font-size:36px;margin-bottom:8px;">🍶</div>該当する日本酒の記録がありません。</div>';
+        $('listCountText').textContent = state.groupMode === 'brand' ? '0銘柄' : '0件表示';
+        container.innerHTML = '<div class="empty-state"><div style="font-size:36px;margin-bottom:8px;">🍶</div>該当する日本酒の記録がありません。<br /><span style="font-size:12.5px;">検索ワードや絞り込み条件を変えてみてください。</span></div>';
         return;
       }
 
       const idsToLoad = [];
+
+      if (state.groupMode === 'brand') {
+        const groups = buildBrandGroups(list);
+        $('listCountText').textContent = groups.length + '銘柄（計' + list.length + '本）';
+
+        container.innerHTML = groups.map(function (g) {
+          const firstId = g.repPhotoId || '';
+          const cachedSrc = firstId ? getBestCachedImage(firstId, false) : '';
+          let thumbImgHtml = '🍶';
+          if (firstId) {
+            if (cachedSrc) {
+              thumbImgHtml = '<img src="' + cachedSrc + '" alt="ラベル" loading="lazy" />';
+            } else {
+              idsToLoad.push(firstId);
+            }
+          }
+          const starCls = g.maxRating === 3 ? 'best' : (g.maxRating === 2 ? 'good' : '');
+          const starLabel = g.maxRating === 3 ? '★★★ ベスト' : ('★'.repeat(g.maxRating));
+          const loc = [g.prefecture, g.municipality].filter(Boolean).join('');
+          const breweryLine = [g.brewery, loc].filter(Boolean).join(' ・ ');
+          const seriesPreview = g.seriesNames.length > 0
+            ? g.seriesNames.slice(0, 3).join(' / ') + (g.seriesNames.length > 3 ? ' 他' + (g.seriesNames.length - 3) + '種' : '')
+            : '';
+
+          return (
+            '<article class="sake-card" data-brand-key="' + escapeHtml(g.brandKey) + '">' +
+              '<div class="sake-thumb" ' + (firstId ? 'data-img-id="' + escapeHtml(firstId) + '"' : '') + '>' +
+                '<div class="img-slot" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">' + thumbImgHtml + '</div>' +
+                '<span class="thumb-overlay-star ' + starCls + '">' + starLabel + '</span>' +
+                '<span class="thumb-overlay-count">全 ' + g.totalCount + '本</span>' +
+              '</div>' +
+              '<div class="sake-body">' +
+                '<div>' +
+                  '<div class="sake-top-line">' +
+                    '<div class="sake-brand">' + escapeHtml(g.brandName) + '</div>' +
+                    '<span class="sake-stars ' + starCls + '">' + starLabel + '</span>' +
+                  '</div>' +
+                  (breweryLine ? '<div class="sake-brewery">' + escapeHtml(breweryLine) + '</div>' : '') +
+                  (seriesPreview ? '<div class="brand-series-preview">' + escapeHtml(seriesPreview) + '</div>' : '') +
+                '</div>' +
+                '<div class="sake-badges">' +
+                  '<span class="badge badge-date">最新 ' + escapeHtml(g.latestDate) + '</span>' +
+                  '<span class="badge grid-hide">全 ' + g.totalCount + '本</span>' +
+                  (g.seriesNames.length >= 2 ? '<span class="badge badge-series-cnt">' + g.seriesNames.length + 'シリーズ</span>' : '') +
+                  (g.bestCount >= 2 ? '<span class="badge" style="background:var(--gold-bg);color:#92400e;">★3×' + g.bestCount + '</span>' : '') +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        container.querySelectorAll('.sake-card').forEach(function (card) {
+          card.addEventListener('click', function () {
+            openBrandGroupModal(card.dataset.brandKey);
+          });
+        });
+
+        attachThumbLazyObserver(container, idsToLoad);
+        return;
+      }
+
+      // 通常一覧（1本ずつ）
+      $('listCountText').textContent = list.length + '件表示';
       container.innerHTML = list.map(function (item) {
         const firstId = item.photoIds && item.photoIds[0] ? item.photoIds[0] : '';
-        let thumbHtml = '🍶';
+        const cachedSrc = firstId ? getBestCachedImage(firstId, false) : '';
+        let thumbImgHtml = '🍶';
         if (firstId) {
-          if (state.imageCache[firstId]) {
-            thumbHtml = '<img src="' + state.imageCache[firstId] + '" alt="ラベル" />';
+          if (cachedSrc) {
+            thumbImgHtml = '<img src="' + cachedSrc + '" alt="ラベル" loading="lazy" />';
           } else {
             idsToLoad.push(firstId);
           }
         }
         const starCls = item.rating === 3 ? 'best' : (item.rating === 2 ? 'good' : '');
         const starLabel = item.rating === 3 ? '★★★ ベスト' : ('★'.repeat(item.rating));
+        const overlayStarLabel = item.rating === 3 ? '★★★ ベスト' : ('★'.repeat(item.rating));
         const loc = [item.prefecture, item.municipality].filter(Boolean).join('');
         const breweryLine = [item.brewery, loc].filter(Boolean).join(' ・ ');
 
         return (
           '<article class="sake-card" data-record-id="' + escapeHtml(item.recordId) + '">' +
-            '<div class="sake-thumb" ' + (firstId ? 'data-img-id="' + escapeHtml(firstId) + '"' : '') + '>' + thumbHtml + '</div>' +
+            '<div class="sake-thumb" ' + (firstId ? 'data-img-id="' + escapeHtml(firstId) + '"' : '') + '>' +
+              '<div class="img-slot" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">' + thumbImgHtml + '</div>' +
+              '<span class="thumb-overlay-star ' + starCls + '">' + overlayStarLabel + '</span>' +
+              (item.brandCount ? '<span class="thumb-overlay-count">' + item.brandCount + '回目</span>' : '') +
+            '</div>' +
             '<div class="sake-body">' +
               '<div>' +
                 '<div class="sake-top-line">' +
@@ -1605,8 +2608,8 @@
               '</div>' +
               '<div class="sake-badges">' +
                 '<span class="badge badge-date">' + escapeHtml(item.drankDate) + '</span>' +
-                (item.brandCount ? '<span class="badge">通算 ' + item.brandCount + '回目</span>' : '') +
-                (item.seriesCount ? '<span class="badge">同シリーズ ' + item.seriesCount + '回目</span>' : '') +
+                (item.brandCount ? '<span class="badge grid-hide">通算 ' + item.brandCount + '回目</span>' : '') +
+                (item.seriesCount ? '<span class="badge grid-hide">同シリーズ ' + item.seriesCount + '回目</span>' : '') +
                 (item.shop ? '<span class="badge badge-shop">🏪 ' + escapeHtml(item.shop) + '</span>' : '') +
               '</div>' +
             '</div>' +
@@ -1620,31 +2623,320 @@
         });
       });
 
-      // 画面に表示されたカードのサムネイルを自動遅延読み込み（全144件以上でも高速・軽量）
-      if (idsToLoad.length > 0) {
-        if ('IntersectionObserver' in window) {
-          if (window._sakeThumbObserver) window._sakeThumbObserver.disconnect();
-          window._sakeThumbObserver = new IntersectionObserver(function (entries, obs) {
-            const visibleIds = [];
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                const fid = entry.target.dataset.imgId;
-                if (fid && !state.imageCache[fid]) visibleIds.push(fid);
-                obs.unobserve(entry.target);
-              }
-            });
-            if (visibleIds.length > 0) requestImages(visibleIds);
-          }, { rootMargin: '250px 0px' });
+      attachThumbLazyObserver(container, idsToLoad);
+    }
 
-          container.querySelectorAll('.sake-thumb[data-img-id]').forEach(function (el) {
-            if (!state.imageCache[el.dataset.imgId]) {
-              window._sakeThumbObserver.observe(el);
-            }
-          });
-        } else {
-          requestImages(idsToLoad.slice(0, 24));
-        }
+    // =========================================================================
+    // 6B. 銘柄まとめ専用モーダル（シリーズ一覧比較）
+    // =========================================================================
+    function openBrandGroupModal(brandKey) {
+      state.brandModalKey = brandKey;
+      state.brandModalSort = 'date_desc';
+      renderBrandGroupModal();
+      $('brandGroupModal').classList.remove('hidden');
+    }
+
+    function closeBrandGroupModal() {
+      state.brandModalKey = '';
+      $('brandGroupModal').classList.add('hidden');
+    }
+
+    function renderBrandGroupModal() {
+      const filtered = getFilteredLogs();
+      let items = filtered.filter(function (l) {
+        return (normKey(l.brand) || '__unknown__') === state.brandModalKey;
+      });
+      if (items.length === 0) {
+        // フィルタ結果が0になった場合は全ログから取得（編集直後などの安全策）
+        items = state.logs.filter(function (l) {
+          return (normKey(l.brand) || '__unknown__') === state.brandModalKey;
+        });
       }
+      if (items.length === 0) {
+        closeBrandGroupModal();
+        return;
+      }
+
+      const brandName = items[0].brand || '（銘柄未設定）';
+      const bestCnt = items.filter(function (x) { return x.rating === 3; }).length;
+      const brewery = (items.find(function (x) { return x.brewery; }) || {}).brewery || '';
+      const pref = (items.find(function (x) { return x.prefecture; }) || {}).prefecture || '';
+      const muni = (items.find(function (x) { return x.municipality; }) || {}).municipality || '';
+      const loc = [pref, muni].filter(Boolean).join(' ');
+      const subLine = [brewery, loc].filter(Boolean).join(' ・ ');
+
+      const seriesSet = {};
+      items.forEach(function (x) {
+        const s = normKey(x.seriesSubname || x.tokuteiMeisho || '定番');
+        if (s) seriesSet[s] = true;
+      });
+      const uniqueSeriesCount = Object.keys(seriesSet).length;
+
+      const sorted = items.slice().sort(function (a, b) {
+        if (state.brandModalSort === 'rating_desc') {
+          return (b.rating - a.rating) || (b.drankDate || '').localeCompare(a.drankDate || '');
+        }
+        if (state.brandModalSort === 'series_asc') {
+          return (a.seriesSubname || '').localeCompare(b.seriesSubname || '', 'ja') || (b.drankDate || '').localeCompare(a.drankDate || '');
+        }
+        return (b.drankDate || '').localeCompare(a.drankDate || '') || (b.recordId || '').localeCompare(a.recordId || '');
+      });
+
+      $('brandGroupModalTitle').textContent = '🍶 ' + brandName + '（' + items.length + '本）';
+
+      const idsToLoad = [];
+      const cardsHtml = sorted.map(function (item) {
+        const firstId = item.photoIds && item.photoIds[0] ? item.photoIds[0] : '';
+        const cachedSrc = firstId ? getBestCachedImage(firstId, false) : '';
+        let thumbHtml = '🍶';
+        if (firstId) {
+          if (cachedSrc) {
+            thumbHtml = '<img src="' + cachedSrc + '" alt="ラベル" loading="lazy" />';
+          } else {
+            idsToLoad.push(firstId);
+          }
+        }
+        const starCls = item.rating === 3 ? 'best' : (item.rating === 2 ? 'good' : '');
+        const starLabel = item.rating === 3 ? '★★★ ベスト' : ('★'.repeat(item.rating));
+        const titleLine = item.seriesSubname || item.tokuteiMeisho || '（シリーズ名なし）';
+        const specParts = [];
+        if (item.seriesSubname && item.tokuteiMeisho) specParts.push(item.tokuteiMeisho);
+        if (item.riceAndPolishing) specParts.push(item.riceAndPolishing);
+        if (item.methodTags) specParts.push(item.methodTags);
+
+        return (
+          '<article class="brand-series-item" data-bitem-id="' + escapeHtml(item.recordId) + '">' +
+            '<div class="brand-series-thumb" ' + (firstId ? 'data-img-id="' + escapeHtml(firstId) + '"' : '') + '>' +
+              '<div class="img-slot" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">' + thumbHtml + '</div>' +
+            '</div>' +
+            '<div class="brand-series-info">' +
+              '<div>' +
+                '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">' +
+                  '<div style="font-size:14.5px;font-weight:800;color:var(--navy);line-height:1.3;">' + escapeHtml(titleLine) + '</div>' +
+                  '<span class="sake-stars ' + starCls + '" style="display:inline-flex;">' + starLabel + '</span>' +
+                '</div>' +
+                (specParts.length > 0 ? '<div style="font-size:12px;color:#4b5563;margin-top:3px;">' + escapeHtml(specParts.join(' ・ ')) + '</div>' : '') +
+                (item.memo ? '<div style="font-size:11.5px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">💬 ' + escapeHtml(item.memo) + '</div>' : '') +
+              '</div>' +
+              '<div class="sake-badges" style="margin-top:6px;">' +
+                '<span class="badge badge-date">' + escapeHtml(item.drankDate) + '</span>' +
+                (item.seriesCount ? '<span class="badge">同シリーズ ' + item.seriesCount + '回目</span>' : '') +
+                (item.shop ? '<span class="badge badge-shop">🏪 ' + escapeHtml(item.shop) + '</span>' : '') +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+
+      const body = $('brandGroupModalBody');
+      body.innerHTML =
+        '<div class="brand-modal-summary">' +
+          '<div class="brand-modal-summary-title">' + escapeHtml(brandName) + '</div>' +
+          (subLine ? '<div class="brand-modal-summary-sub">' + escapeHtml(subLine) + '</div>' : '') +
+          '<div class="brand-modal-stats">' +
+            '<span class="brand-stat-pill">飲んだ回数 ' + items.length + '本</span>' +
+            '<span class="brand-stat-pill">' + uniqueSeriesCount + 'シリーズ</span>' +
+            (bestCnt > 0 ? '<span class="brand-stat-pill gold">★★★ ベスト ' + bestCnt + '本</span>' : '') +
+          '</div>' +
+        '</div>' +
+        '<div class="brand-modal-controls">' +
+          '<span>タップで詳細・訂正を開く</span>' +
+          '<select id="brandModalSortSelect">' +
+            '<option value="date_desc"' + (state.brandModalSort === 'date_desc' ? ' selected' : '') + '>飲んだ日が新しい順</option>' +
+            '<option value="rating_desc"' + (state.brandModalSort === 'rating_desc' ? ' selected' : '') + '>評価が高い順</option>' +
+            '<option value="series_asc"' + (state.brandModalSort === 'series_asc' ? ' selected' : '') + '>シリーズ名順</option>' +
+          '</select>' +
+        '</div>' +
+        '<div class="brand-series-list">' + cardsHtml + '</div>';
+
+      $('brandModalSortSelect').addEventListener('change', function (e) {
+        state.brandModalSort = e.target.value;
+        renderBrandGroupModal();
+      });
+      body.querySelectorAll('[data-bitem-id]').forEach(function (card) {
+        card.addEventListener('click', function () {
+          openDetailModal(card.dataset.bitemId);
+        });
+      });
+
+      if (idsToLoad.length > 0) {
+        requestImages(idsToLoad, 'thumb');
+      }
+    }
+
+    // =========================================================================
+    // 6C. 詳細絞り込みモーダル（都道府県・年・購入店・特定名称・製法・酒米・味）
+    // =========================================================================
+    function buildFilterFacets() {
+      const prefs = {};
+      const shops = {};
+      const years = {};
+      const tokuteis = {};
+      const methods = {};
+      const rices = {};
+      const tastes = {};
+
+      state.logs.forEach(function (item) {
+        if (item.prefecture) prefs[item.prefecture] = (prefs[item.prefecture] || 0) + 1;
+        if (item.shop) shops[item.shop] = (shops[item.shop] || 0) + 1;
+        const yr = String(item.drankDate || '').slice(0, 4);
+        if (/^\d{4}$/.test(yr)) years[yr] = (years[yr] || 0) + 1;
+        if (item.tokuteiMeisho) tokuteis[item.tokuteiMeisho] = (tokuteis[item.tokuteiMeisho] || 0) + 1;
+
+        String(item.methodTags || '').split(/[,、]/).forEach(function (t) {
+          const s = t.trim();
+          if (s) methods[s] = (methods[s] || 0) + 1;
+        });
+
+        extractRiceNamesFromText(item.riceAndPolishing).forEach(function (r) {
+          rices[r] = (rices[r] || 0) + 1;
+        });
+
+        String(item.tasteTags || '').split(/[,、]/).forEach(function (t) {
+          const s = t.trim();
+          if (s) tastes[s] = (tastes[s] || 0) + 1;
+        });
+      });
+
+      return {
+        prefs: Object.keys(prefs).sort(function (a, b) { return getPrefectureIndex(a) - getPrefectureIndex(b); }).map(function (k) { return { name: k, count: prefs[k] }; }),
+        shops: Object.keys(shops).sort(function (a, b) { return shops[b] - shops[a]; }).map(function (k) { return { name: k, count: shops[k] }; }),
+        years: Object.keys(years).sort(function (a, b) { return b.localeCompare(a); }).map(function (k) { return { name: k, count: years[k] }; }),
+        tokuteis: Object.keys(tokuteis).sort(function (a, b) {
+          const ia = TOKUTEI_OPTIONS.indexOf(a);
+          const ib = TOKUTEI_OPTIONS.indexOf(b);
+          return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+        }).map(function (k) { return { name: k, count: tokuteis[k] }; }),
+        methods: Object.keys(methods).sort(function (a, b) { return methods[b] - methods[a]; }).slice(0, 20).map(function (k) { return { name: k, count: methods[k] }; }),
+        rices: Object.keys(rices).sort(function (a, b) { return rices[b] - rices[a]; }).slice(0, 24).map(function (k) { return { name: k, count: rices[k] }; }),
+        tastes: Object.keys(tastes).sort(function (a, b) { return tastes[b] - tastes[a]; }).slice(0, 20).map(function (k) { return { name: k, count: tastes[k] }; }),
+      };
+    }
+
+    function openAdvFilterModal() {
+      state.advDraft = {
+        prefecture: state.advFilters.prefecture,
+        shop: state.advFilters.shop,
+        year: state.advFilters.year,
+        tokutei: state.advFilters.tokutei.slice(),
+        methods: state.advFilters.methods.slice(),
+        rices: state.advFilters.rices.slice(),
+        tastes: state.advFilters.tastes.slice(),
+      };
+      renderAdvFilterModal();
+      $('advFilterModal').classList.remove('hidden');
+    }
+
+    function closeAdvFilterModal() {
+      $('advFilterModal').classList.add('hidden');
+    }
+
+    function updateAdvFilterPreviewCount() {
+      const cnt = getFilteredLogs(state.advDraft).length;
+      $('applyAdvFilterBtn').textContent = 'この条件で表示（' + cnt + '件）';
+    }
+
+    function renderAdvFilterModal() {
+      const facets = buildFilterFacets();
+      const d = state.advDraft;
+
+      const prefOptions = '<option value="">すべての都道府県</option>' +
+        facets.prefs.map(function (p) {
+          return '<option value="' + escapeHtml(p.name) + '"' + (d.prefecture === p.name ? ' selected' : '') + '>' + escapeHtml(p.name) + '（' + p.count + '本）</option>';
+        }).join('');
+
+      const shopOptions = '<option value="">すべてのお店</option>' +
+        facets.shops.map(function (s) {
+          return '<option value="' + escapeHtml(s.name) + '"' + (d.shop === s.name ? ' selected' : '') + '>' + escapeHtml(s.name) + '（' + s.count + '本）</option>';
+        }).join('');
+
+      function renderChipGroup(category, list, selectedArr, isSingle) {
+        if (!list || list.length === 0) {
+          return '<div style="font-size:12px;color:var(--muted);">まだ登録データがありません</div>';
+        }
+        return '<div class="filter-chip-wrap">' + list.map(function (item) {
+          const isSel = isSingle ? (selectedArr === item.name) : (selectedArr.indexOf(item.name) !== -1);
+          return '<button type="button" class="f-chip ' + (isSel ? 'selected' : '') + '" data-fcat="' + category + '" data-fval="' + escapeHtml(item.name) + '">' +
+            escapeHtml(item.name) + (category === 'year' ? '年' : '') + '<span class="cnt">(' + item.count + ')</span>' +
+          '</button>';
+        }).join('') + '</div>';
+      }
+
+      const body = $('advFilterModalBody');
+      body.innerHTML =
+        '<div class="filter-section">' +
+          '<div class="filter-section-title"><span>📍 都道府県・🏪 購入店</span></div>' +
+          '<div class="form-grid-2">' +
+            '<div class="form-group" style="margin-bottom:0;">' +
+              '<label>都道府県（北→南順）</label>' +
+              '<select id="advPrefSelect">' + prefOptions + '</select>' +
+            '</div>' +
+            '<div class="form-group" style="margin-bottom:0;">' +
+              '<label>購入店・飲食店</label>' +
+              '<select id="advShopSelect">' + shopOptions + '</select>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="filter-section">' +
+          '<div class="filter-section-title"><span>📅 飲んだ年</span><span class="filter-section-hint">タップで切替</span></div>' +
+          renderChipGroup('year', facets.years, d.year, true) +
+        '</div>' +
+
+        '<div class="filter-section">' +
+          '<div class="filter-section-title"><span>🍶 特定名称</span><span class="filter-section-hint">複数選択OK</span></div>' +
+          renderChipGroup('tokutei', facets.tokuteis, d.tokutei, false) +
+        '</div>' +
+
+        '<div class="filter-section">' +
+          '<div class="filter-section-title"><span>🏷️ 製法・タイプタグ</span><span class="filter-section-hint">選択した条件をすべて含む</span></div>' +
+          renderChipGroup('methods', facets.methods, d.methods, false) +
+        '</div>' +
+
+        '<div class="filter-section">' +
+          '<div class="filter-section-title"><span>🌾 酒米</span><span class="filter-section-hint">複数選択OK</span></div>' +
+          renderChipGroup('rices', facets.rices, d.rices, false) +
+        '</div>' +
+
+        '<div class="filter-section">' +
+          '<div class="filter-section-title"><span>✨ 味のタイプタグ</span><span class="filter-section-hint">複数選択OK</span></div>' +
+          renderChipGroup('tastes', facets.tastes, d.tastes, false) +
+        '</div>';
+
+      $('advPrefSelect').addEventListener('change', function (e) {
+        state.advDraft.prefecture = e.target.value;
+        updateAdvFilterPreviewCount();
+      });
+      $('advShopSelect').addEventListener('change', function (e) {
+        state.advDraft.shop = e.target.value;
+        updateAdvFilterPreviewCount();
+      });
+
+      body.querySelectorAll('.f-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const cat = chip.dataset.fcat;
+          const val = chip.dataset.fval;
+          if (cat === 'year') {
+            state.advDraft.year = (state.advDraft.year === val) ? '' : val;
+            body.querySelectorAll('[data-fcat="year"]').forEach(function (c) {
+              c.classList.toggle('selected', c.dataset.fval === state.advDraft.year);
+            });
+          } else {
+            const arr = state.advDraft[cat];
+            const idx = arr.indexOf(val);
+            if (idx === -1) {
+              arr.push(val);
+              chip.classList.add('selected');
+            } else {
+              arr.splice(idx, 1);
+              chip.classList.remove('selected');
+            }
+          }
+          updateAdvFilterPreviewCount();
+        });
+      });
+
+      updateAdvFilterPreviewCount();
     }
 
     function renderSettingsTab() {
@@ -2197,7 +3489,7 @@
 
       const photosHtml = renderPhotoGridHtml(item.photoIds);
       if (item.photoIds && item.photoIds.length > 0) {
-        requestImages(item.photoIds);
+        requestImages(item.photoIds, 'full');
       }
 
       if (!state.detailEditMode) {
@@ -2273,10 +3565,13 @@
       }
       return '<div class="inspect-photo-grid">' +
         photoIds.map(function (id) {
-          const cached = state.imageCache[id];
-          if (cached) {
-            return '<div class="inspect-photo-card" data-img-id="' + escapeHtml(id) + '" data-zoomable="1" onclick="openLightbox(state.imageCache[\'' + escapeHtml(id) + '\'])">' +
-              '<img src="' + cached + '" alt="ラベル" /><span class="zoom-hint">🔍 拡大</span>' +
+          const fullSrc = state.imageCache[id];
+          const thumbSrc = state.thumbCache[id];
+          const bestSrc = fullSrc || thumbSrc;
+          const qAttr = fullSrc ? 'full' : (thumbSrc ? 'thumb' : '');
+          if (bestSrc) {
+            return '<div class="inspect-photo-card" data-img-id="' + escapeHtml(id) + '" data-zoomable="1" data-img-quality="' + qAttr + '" onclick="openLightbox(getBestCachedImage(\'' + escapeHtml(id) + '\', true))">' +
+              '<img src="' + bestSrc + '" alt="ラベル" /><span class="zoom-hint">🔍 拡大</span>' +
             '</div>';
           }
           return '<div class="inspect-photo-card" data-img-id="' + escapeHtml(id) + '" data-zoomable="1"><span style="color:#9ca3af;font-size:12px;">写真読込中...</span></div>';
@@ -2386,7 +3681,7 @@
       if (queue[state.inspectIndex + 1] && queue[state.inspectIndex + 1].photoIds) {
         queue[state.inspectIndex + 1].photoIds.forEach(function (id) { preloadIds.push(id); });
       }
-      if (preloadIds.length > 0) requestImages(preloadIds);
+      if (preloadIds.length > 0) requestImages(preloadIds, 'full');
 
       const photosHtml = renderPhotoGridHtml(item.photoIds);
       const starLabel = item.rating === 3 ? '★★★ ベスト日本酒' : (item.rating === 2 ? '★★ 美味しい' : '★ 普通・記録用');
@@ -2664,6 +3959,55 @@
         state.sort = e.target.value;
         renderListTab();
       });
+      // 通常一覧 / 銘柄まとめ 切替
+      const groupToggle = $('groupModeToggle');
+      if (groupToggle) {
+        groupToggle.querySelectorAll('.group-seg-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.group === state.groupMode);
+          btn.addEventListener('click', function () {
+            state.groupMode = btn.dataset.group;
+            localStorage.setItem(GROUP_MODE_STORAGE_KEY, state.groupMode);
+            groupToggle.querySelectorAll('.group-seg-btn').forEach(function (b) {
+              b.classList.toggle('active', b.dataset.group === state.groupMode);
+            });
+            renderListTab();
+          });
+        });
+      }
+
+      // 詳細絞り込みモーダル
+      $('openAdvFilterBtn').addEventListener('click', openAdvFilterModal);
+      $('closeAdvFilterModalBtn').addEventListener('click', closeAdvFilterModal);
+      $('advFilterModal').addEventListener('click', function (e) { if (e.target.id === 'advFilterModal') closeAdvFilterModal(); });
+      $('resetAdvFilterBtn').addEventListener('click', function () {
+        state.advDraft = { prefecture: '', shop: '', year: '', tokutei: [], methods: [], rices: [], tastes: [] };
+        renderAdvFilterModal();
+      });
+      $('applyAdvFilterBtn').addEventListener('click', function () {
+        state.advFilters = state.advDraft;
+        closeAdvFilterModal();
+        renderListTab();
+      });
+
+      // 銘柄まとめモーダル
+      $('closeBrandGroupModalBtn').addEventListener('click', closeBrandGroupModal);
+      $('brandGroupModal').addEventListener('click', function (e) { if (e.target.id === 'brandGroupModal') closeBrandGroupModal(); });
+
+      // 表示モード切替（⊞ グリッド / ▦ 写真多め / ☰ リスト）
+      const viewToggle = $('viewModeToggle');
+      if (viewToggle) {
+        viewToggle.querySelectorAll('.view-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.view === state.viewMode);
+          btn.addEventListener('click', function () {
+            state.viewMode = btn.dataset.view;
+            localStorage.setItem(VIEW_MODE_STORAGE_KEY, state.viewMode);
+            viewToggle.querySelectorAll('.view-btn').forEach(function (b) {
+              b.classList.toggle('active', b.dataset.view === state.viewMode);
+            });
+            renderListTab();
+          });
+        });
+      }
 
       // Add Flow uploads
       $('frontUploadBox').addEventListener('click', function (e) {
@@ -2700,6 +4044,19 @@
       $('openInspectAllBtn').addEventListener('click', function () { openInspectionModal('all'); });
       $('addShopMasterBtn').addEventListener('click', addShopMaster);
       $('recalcAllBtn').addEventListener('click', runRecalculateAll);
+      $('clearImgCacheBtn').addEventListener('click', async function () {
+        if (!confirm('この端末に保存されている写真キャッシュをクリアして再読み込みしますか？')) return;
+        setLoading(true, '写真キャッシュをクリア中...');
+        try {
+          await idbClearAllImages();
+          state.thumbCache = {};
+          state.imageCache = {};
+          renderListTab();
+          showToast('🧹 写真キャッシュをクリアしました');
+        } finally {
+          setLoading(false);
+        }
+      });
       $('logoutBtn').addEventListener('click', handleLogout);
 
       // Modals & Lightbox
