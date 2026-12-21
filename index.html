@@ -655,8 +655,23 @@
       animation: fadeInImg 0.18s ease-out;
     }
     @keyframes fadeInImg {
-      from { opacity: 0.3; }
+      from { opacity: 0.25; }
       to { opacity: 1; }
+    }
+    .thumb-loading-shimmer {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(110deg, #e9eef5 8%, #f5f7fa 18%, #e9eef5 33%);
+      background-size: 200% 100%;
+      animation: shimmerMove 1.2s linear infinite;
+      color: #9ca3af;
+      font-size: 24px;
+    }
+    @keyframes shimmerMove {
+      to { background-position-x: -200%; }
     }
     .thumb-overlay-star {
       position: absolute;
@@ -1500,7 +1515,7 @@
           スプレッドシートを直接編集した場合、記録IDや「何回目か」のカウントを最新状態へ再計算できます。
         </p>
         <button class="btn btn-soft btn-block" id="recalcAllBtn">記録ID・銘柄回数をすべて再計算</button>
-        <button class="btn btn-outline btn-block" id="clearImgCacheBtn" style="margin-top:8px;">🧹 端末内の写真キャッシュをクリア</button>
+        <button class="btn btn-outline btn-block" id="clearImgCacheBtn" style="margin-top:8px;">🧹 サムネイルキャッシュをクリア（軽量・10MB以下運用）</button>
       </section>
 
       <!-- アカウント -->
@@ -1907,11 +1922,14 @@
     }
 
     // =========================================================================
-    // 5. 高速画像キャッシュ（IndexedDB永続保存 ＋ 軽量サムネイル ＋ 並列読込）
+    // 5. 超軽量・高速画像キャッシュ
+    //    - サムネイルのみ端末内(IndexedDB)へ永続保存（320px/軽量JPEGで常に10MB以下）
+    //    - 高画質写真はIndexedDBへ保存せず、詳細/検品画面を閉じたらメモリから即破棄
     // =========================================================================
     const IMG_DB_NAME = 'nihonshu_kiroku_img_cache_v1';
     const IMG_STORE_NAME = 'images';
     let imgDbPromise = null;
+    let legacyPurgeDone = false;
 
     function openImageDb() {
       if (!('indexedDB' in window)) return Promise.resolve(null);
@@ -1925,13 +1943,39 @@
               db.createObjectStore(IMG_STORE_NAME);
             }
           };
-          req.onsuccess = function (ev) { resolve(ev.target.result); };
+          req.onsuccess = function (ev) {
+            const db = ev.target.result;
+            if (!legacyPurgeDone) {
+              legacyPurgeDone = true;
+              purgeLegacyFullImagesFromIdb(db);
+            }
+            resolve(db);
+          };
           req.onerror = function () { resolve(null); };
         } catch (e) {
           resolve(null);
         }
       });
       return imgDbPromise;
+    }
+
+    // 旧バージョンで端末に保存されていた高画質('f:')キャッシュを自動削除して10MB以下に保つ
+    function purgeLegacyFullImagesFromIdb(db) {
+      if (!db) return;
+      try {
+        const tx = db.transaction(IMG_STORE_NAME, 'readwrite');
+        const store = tx.objectStore(IMG_STORE_NAME);
+        const req = store.openKeyCursor ? store.openKeyCursor() : store.openCursor();
+        req.onsuccess = function (ev) {
+          const cursor = ev.target.result;
+          if (!cursor) return;
+          const k = String(cursor.key || '');
+          if (k.indexOf('f:') === 0) {
+            store.delete(cursor.key);
+          }
+          cursor.continue();
+        };
+      } catch (e) {}
     }
 
     function idbGetImage(key) {
@@ -1982,6 +2026,57 @@
       });
     }
 
+    // 万が一サーバーから大きめの画像が返っても端末保存前に必ず軽量サムネイル(約15〜25KB)へ縮小
+    function shrinkDataUrlForThumbCache(dataUrl) {
+      return new Promise(function (resolve) {
+        if (!dataUrl || dataUrl.length <= 42000) {
+          resolve(dataUrl);
+          return;
+        }
+        const img = new Image();
+        img.onload = function () {
+          try {
+            let w = img.width;
+            let h = img.height;
+            const maxSide = 340;
+            if (w > maxSide || h > maxSide) {
+              if (w >= h) {
+                h = Math.round(h * (maxSide / w));
+                w = maxSide;
+              } else {
+                w = Math.round(w * (maxSide / h));
+                h = maxSide;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.72));
+          } catch (e) {
+            resolve(dataUrl);
+          }
+        };
+        img.onerror = function () { resolve(dataUrl); };
+        img.src = dataUrl;
+      });
+    }
+
+    // 高画質写真の一時メモリを解放（keepIdsに指定した現在表示中のみ残し、空なら全解放）
+    function releaseFullImageCache(keepIds) {
+      if (!keepIds || keepIds.length === 0) {
+        state.imageCache = {};
+        state.imagePending = {};
+        return;
+      }
+      const keepMap = {};
+      keepIds.forEach(function (id) { if (id) keepMap[id] = true; });
+      Object.keys(state.imageCache).forEach(function (id) {
+        if (!keepMap[id]) delete state.imageCache[id];
+      });
+    }
+
     function getBestCachedImage(fileId, preferFull) {
       if (preferFull) {
         return state.imageCache[fileId] || state.thumbCache[fileId] || '';
@@ -1992,10 +2087,9 @@
     const batchQueues = { thumb: [], full: [] };
     const batchTimers = { thumb: null, full: null };
 
-    // mode: 'thumb'（一覧用の軽量高速サムネイル） / 'full'（詳細・検品用の高画質）
+    // mode: 'thumb'（一覧用・IndexedDBへ永続保存） / 'full'（詳細・検品用・メモリ一時保持のみ）
     function requestImages(fileIds, mode, onLoaded) {
       const targetMode = mode === 'thumb' ? 'thumb' : 'full';
-      const memCache = targetMode === 'thumb' ? state.thumbCache : state.imageCache;
       const pendMap = targetMode === 'thumb' ? state.thumbPending : state.imagePending;
       const toCheck = [];
 
@@ -2014,17 +2108,26 @@
         return;
       }
 
-      // まず端末内 IndexedDB から0msで復元し、未保存分だけGASへ問い合わせる
+      // 高画質('full')はIndexedDBを使わず直接一時取得（画面を閉じたら即破棄）
+      if (targetMode === 'full') {
+        batchQueues.full.push({ ids: toCheck, cb: onLoaded });
+        clearTimeout(batchTimers.full);
+        batchTimers.full = setTimeout(function () {
+          flushImageBatchQueue('full');
+        }, 30);
+        return;
+      }
+
+      // サムネイル('thumb')はまず端末内 IndexedDB から0msで復元し、未保存分だけGASへ問い合わせる
       Promise.all(toCheck.map(function (id) {
-        const key = (targetMode === 'thumb' ? 't:' : 'f:') + id;
-        return idbGetImage(key).then(function (val) { return { id: id, val: val }; });
+        return idbGetImage('t:' + id).then(function (val) { return { id: id, val: val }; });
       })).then(function (results) {
         const missingFromDb = [];
         results.forEach(function (r) {
           if (r.val) {
-            memCache[r.id] = r.val;
-            delete pendMap[r.id];
-            applyLoadedImageToDom(r.id, r.val, targetMode);
+            state.thumbCache[r.id] = r.val;
+            delete state.thumbPending[r.id];
+            applyLoadedImageToDom(r.id, r.val, 'thumb');
           } else {
             missingFromDb.push(r.id);
           }
@@ -2035,11 +2138,11 @@
           return;
         }
 
-        batchQueues[targetMode].push({ ids: missingFromDb, cb: onLoaded });
-        clearTimeout(batchTimers[targetMode]);
-        batchTimers[targetMode] = setTimeout(function () {
-          flushImageBatchQueue(targetMode);
-        }, 50);
+        batchQueues.thumb.push({ ids: missingFromDb, cb: onLoaded });
+        clearTimeout(batchTimers.thumb);
+        batchTimers.thumb = setTimeout(function () {
+          flushImageBatchQueue('thumb');
+        }, 35);
       });
     }
 
@@ -2055,8 +2158,9 @@
         });
       });
 
-      const chunkSize = mode === 'thumb' ? 12 : 4;
-      const maxConcurrency = mode === 'thumb' ? 3 : 2;
+      // サムネイルは 8枚×最大4並列 でスピーディーに表示、高画質は 2枚×2並列
+      const chunkSize = mode === 'thumb' ? 8 : 2;
+      const maxConcurrency = mode === 'thumb' ? 4 : 2;
       const chunks = [];
       for (let i = 0; i < uniqueIds.length; i += chunkSize) {
         chunks.push(uniqueIds.slice(i, i + chunkSize));
@@ -2064,7 +2168,6 @@
 
       const memCache = mode === 'thumb' ? state.thumbCache : state.imageCache;
       const pendMap = mode === 'thumb' ? state.thumbPending : state.imagePending;
-      const keyPrefix = mode === 'thumb' ? 't:' : 'f:';
 
       let cursor = 0;
       async function worker() {
@@ -2075,9 +2178,23 @@
             const imgs = res.images || {};
             myChunk.forEach(function (id) {
               if (imgs[id]) {
-                memCache[id] = imgs[id];
-                idbPutImage(keyPrefix + id, imgs[id]);
-                applyLoadedImageToDom(id, imgs[id], mode);
+                // 詳細/検品モーダルをすでに閉じていた場合は高画質をメモリに溜めない
+                if (mode === 'full') {
+                  const detailOpen = !$('detailModal').classList.contains('hidden');
+                  const inspectOpen = !$('inspectModal').classList.contains('hidden');
+                  if (detailOpen || inspectOpen) {
+                    memCache[id] = imgs[id];
+                    applyLoadedImageToDom(id, imgs[id], 'full');
+                  }
+                } else {
+                  memCache[id] = imgs[id];
+                  applyLoadedImageToDom(id, imgs[id], 'thumb');
+                  // サムネイルのみ軽量化してIndexedDBへ永続保存
+                  shrinkDataUrlForThumbCache(imgs[id]).then(function (compactUrl) {
+                    state.thumbCache[id] = compactUrl;
+                    idbPutImage('t:' + id, compactUrl);
+                  });
+                }
               }
               delete pendMap[id];
             });
@@ -2102,7 +2219,6 @@
       document.querySelectorAll('[data-img-id="' + fileId + '"]').forEach(function (el) {
         const imgSlot = el.querySelector('.img-slot');
         if (imgSlot) {
-          // 既に高画質が表示済みならサムネイルで上書きしない
           if (mode === 'thumb' && el.dataset.imgQuality === 'full') return;
           imgSlot.innerHTML = '<img src="' + dataUrl + '" alt="日本酒ラベル" loading="lazy" />';
           el.dataset.imgQuality = mode;
@@ -2470,6 +2586,14 @@
 
     function attachThumbLazyObserver(container, idsToLoad) {
       if (idsToLoad.length === 0) return;
+      // 画面上部に見える先頭16枚はオブザーバー待ちせず即座に読み込み開始
+      const immediateIds = idsToLoad.slice(0, 16);
+      if (immediateIds.length > 0) {
+        requestImages(immediateIds, 'thumb');
+      }
+      const immediateSet = {};
+      immediateIds.forEach(function (id) { immediateSet[id] = true; });
+
       if ('IntersectionObserver' in window) {
         if (window._sakeThumbObserver) window._sakeThumbObserver.disconnect();
         window._sakeThumbObserver = new IntersectionObserver(function (entries, obs) {
@@ -2482,15 +2606,16 @@
             }
           });
           if (visibleIds.length > 0) requestImages(visibleIds, 'thumb');
-        }, { rootMargin: '320px 0px' });
+        }, { rootMargin: '360px 0px' });
 
         container.querySelectorAll('[data-img-id]').forEach(function (el) {
-          if (!getBestCachedImage(el.dataset.imgId, false)) {
+          const fid = el.dataset.imgId;
+          if (fid && !immediateSet[fid] && !getBestCachedImage(fid, false)) {
             window._sakeThumbObserver.observe(el);
           }
         });
       } else {
-        requestImages(idsToLoad.slice(0, 36), 'thumb');
+        requestImages(idsToLoad.slice(16, 48), 'thumb');
       }
     }
 
@@ -2523,6 +2648,7 @@
             if (cachedSrc) {
               thumbImgHtml = '<img src="' + cachedSrc + '" alt="ラベル" loading="lazy" />';
             } else {
+              thumbImgHtml = '<div class="thumb-loading-shimmer">🍶</div>';
               idsToLoad.push(firstId);
             }
           }
@@ -2581,6 +2707,7 @@
           if (cachedSrc) {
             thumbImgHtml = '<img src="' + cachedSrc + '" alt="ラベル" loading="lazy" />';
           } else {
+            thumbImgHtml = '<div class="thumb-loading-shimmer">🍶</div>';
             idsToLoad.push(firstId);
           }
         }
@@ -3478,6 +3605,10 @@
 
     function closeDetailModal() {
       $('detailModal').classList.add('hidden');
+      // 詳細画面を閉じたら高画質写真をメモリから即破棄（端末容量・メモリ節約）
+      if ($('inspectModal').classList.contains('hidden')) {
+        releaseFullImageCache();
+      }
     }
 
     function renderDetailModal() {
@@ -3635,6 +3766,10 @@
 
     function closeInspectionModal() {
       $('inspectModal').classList.add('hidden');
+      // 検品画面を閉じたら高画質写真をメモリから即破棄
+      if ($('detailModal').classList.contains('hidden')) {
+        releaseFullImageCache();
+      }
     }
 
     function parseCandidatesFromAiMemo(aiMemo) {
@@ -3676,11 +3811,12 @@
       const item = queue[state.inspectIndex];
       $('inspectModalTitle').textContent = '✅ 検品 (' + (state.inspectIndex + 1) + ' / ' + queue.length + ')';
 
-      // 現在アイテム＋次のアイテムの写真を先読みしてサクサク切り替える
+      // 現在アイテム＋次の1件だけをメモリに保持し、確認済みの古い高画質写真は即破棄
       const preloadIds = (item.photoIds || []).slice();
       if (queue[state.inspectIndex + 1] && queue[state.inspectIndex + 1].photoIds) {
         queue[state.inspectIndex + 1].photoIds.forEach(function (id) { preloadIds.push(id); });
       }
+      releaseFullImageCache(preloadIds);
       if (preloadIds.length > 0) requestImages(preloadIds, 'full');
 
       const photosHtml = renderPhotoGridHtml(item.photoIds);
@@ -4064,8 +4200,12 @@
       $('detailModal').addEventListener('click', function (e) { if (e.target.id === 'detailModal') closeDetailModal(); });
       $('closeInspectModalBtn').addEventListener('click', closeInspectionModal);
       $('inspectModal').addEventListener('click', function (e) { if (e.target.id === 'inspectModal') closeInspectionModal(); });
-      $('lightboxClose').addEventListener('click', function () { $('lightbox').classList.add('hidden'); });
-      $('lightbox').addEventListener('click', function (e) { if (e.target.id === 'lightbox') $('lightbox').classList.add('hidden'); });
+      function closeLightbox() {
+        $('lightbox').classList.add('hidden');
+        $('lightboxImg').src = '';
+      }
+      $('lightboxClose').addEventListener('click', closeLightbox);
+      $('lightbox').addEventListener('click', function (e) { if (e.target.id === 'lightbox') closeLightbox(); });
     }
 
     document.addEventListener('DOMContentLoaded', initApp);
